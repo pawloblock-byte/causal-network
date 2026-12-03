@@ -1,0 +1,27 @@
+{
+  "assumptions": [
+    "unknown event kinds are refused, never guessed",
+    "old logs must replay bit-for-bit"
+  ],
+  "attack_model": "A newer implementation replays an old log, and an old implementation meets an unknown event type.",
+  "evidence": {
+    "events": 6,
+    "root": "c11d6083bc78d0986f6bc261d1dafbde335a15d7cbdd6e0a107a7e58832ca011"
+  },
+  "failures": [],
+  "fixes": [
+    "version every event kind",
+    "refuse unknown kinds instead of skipping them"
+  ],
+  "id": "T8",
+  "limits": [
+    "does not prove that future changes preserve invariants; the proof gate does that"
+  ],
+  "results": {
+    "reload_roots_identical": true,
+    "state_root_stable": true,
+    "unknown_kind_refused": true
+  },
+  "status": "pass",
+  "title": "Long-term compatibility"
+}

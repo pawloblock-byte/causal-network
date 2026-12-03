@@ -1,0 +1,44 @@
+{
+  "operators": [
+    {
+      "id": "op-1",
+      "domain": "eu-west",
+      "org": "org-a",
+      "asn": "as1",
+      "energy": "grid-a",
+      "storage": "ssd",
+      "substrate": "silicon",
+      "implementation": "impl-a"
+    },
+    {
+      "id": "op-2",
+      "domain": "us-east",
+      "org": "org-b",
+      "asn": "as2",
+      "energy": "grid-b",
+      "storage": "hdd",
+      "substrate": "optical",
+      "implementation": "impl-b"
+    },
+    {
+      "id": "op-3",
+      "domain": "ap-south",
+      "org": "org-c",
+      "asn": "as3",
+      "energy": "solar",
+      "storage": "tape",
+      "substrate": "quantum",
+      "implementation": "impl-c"
+    },
+    {
+      "id": "op-4",
+      "domain": "sa-east",
+      "org": "org-d",
+      "asn": "as4",
+      "energy": "hydro",
+      "storage": "ssd2",
+      "substrate": "bio",
+      "implementation": "impl-d"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "t1-node-extinction.md",
+    "id": "T1",
+    "status": "pass",
+    "title": "Node extinction"
+  },
+  {
+    "file": "t2-network-partition.md",
+    "id": "T2",
+    "status": "pass",
+    "title": "Network partition"
+  },
+  {
+    "file": "t3-cryptographic-failure.md",
+    "id": "T3",
+    "status": "pass",
+    "title": "Cryptographic failure"
+  },
+  {
+    "file": "t4-economic-concentration.md",
+    "id": "T4",
+    "status": "pass",
+    "title": "Economic concentration"
+  },
+  {
+    "file": "t5-substrate-migration.md",
+    "id": "T5",
+    "status": "pass",
+    "title": "Substrate migration"
+  },
+  {
+    "file": "t6-adversarial-intelligence.md",
+    "id": "T6",
+    "status": "pass",
+    "title": "Adversarial intelligence"
+  },
+  {
+    "file": "t7-recovery-from-historical-state.md",
+    "id": "T7",
+    "status": "pass",
+    "title": "Recovery from historical state"
+  },
+  {
+    "file": "t8-long-term-compatibility.md",
+    "id": "T8",
+    "status": "pass",
+    "title": "Long-term compatibility"
+  }
+]

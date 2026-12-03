@@ -1,0 +1,28 @@
+{
+  "assumptions": [
+    "target substrate can represent the state and execute the transition"
+  ],
+  "attack_model": "Move the execution environment to a different substrate model and check identity, state and rights.",
+  "evidence": {
+    "certificate_id": "166138d38e2748ca28687a6e6369dbb88c706cf08c7d26e16ba7e1245034e895",
+    "source": "e671485fb5670b1e5774bccded74da8544fa7737ab7396a68b6c073c512bac2a",
+    "target": "e671485fb5670b1e5774bccded74da8544fa7737ab7396a68b6c073c512bac2a"
+  },
+  "failures": [],
+  "fixes": [
+    "issuance stops if the target cannot attest time",
+    "source substrate stays live"
+  ],
+  "id": "T5",
+  "limits": [
+    "models the substrate as a pure function, not as real optical hardware"
+  ],
+  "results": {
+    "admissible": true,
+    "new_authority": false,
+    "rights_preserved": true,
+    "roots_equal": true
+  },
+  "status": "pass",
+  "title": "Substrate migration"
+}

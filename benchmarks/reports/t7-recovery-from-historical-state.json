@@ -1,0 +1,28 @@
+{
+  "assumptions": [
+    "the log is append-only and hash-linked",
+    "genesis is derivable from constants only"
+  ],
+  "attack_model": "Rebuild the network using only the published event log and the specification.",
+  "evidence": {
+    "state_root": "d79dcd14427067023defe42747491e33b88a60ad39e08a0738b0375b3ff82275",
+    "stored_root": "d79dcd14427067023defe42747491e33b88a60ad39e08a0738b0375b3ff82275"
+  },
+  "failures": [],
+  "fixes": [
+    "publish a checkpointed root per epoch",
+    "ship the spec with every release"
+  ],
+  "id": "T7",
+  "limits": [
+    "does not model partial log loss; see T1"
+  ],
+  "results": {
+    "events": 50,
+    "final_root_equal": true,
+    "heights_compared": 51,
+    "identical_roots": true
+  },
+  "status": "pass",
+  "title": "Recovery from historical state"
+}

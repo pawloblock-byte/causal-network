@@ -1,0 +1,76 @@
+{
+  "assumptions": [
+    "checkpoint events carry no value",
+    "replay remains deterministic"
+  ],
+  "authority": {
+    "grants_new_authority": false
+  },
+  "change_id": "ecf81a807fa561bd8321edfe09bc061b085169666ddaf5743b27bbdb64ff0c5f",
+  "claims": {
+    "I1": {
+      "evidence": "reference/tests/test_constitution.py::I1",
+      "preserved": true
+    },
+    "I2": {
+      "evidence": "reference/tests/test_constitution.py::I2",
+      "preserved": true
+    },
+    "I3": {
+      "evidence": "reference/tests/test_constitution.py::I3",
+      "preserved": true
+    },
+    "I4": {
+      "evidence": "reference/tests/test_constitution.py::I4",
+      "preserved": true
+    },
+    "I5": {
+      "evidence": "reference/tests/test_constitution.py::I5",
+      "preserved": true
+    },
+    "I6": {
+      "evidence": "reference/tests/test_constitution.py::I6",
+      "preserved": true
+    },
+    "I7": {
+      "evidence": "reference/tests/test_constitution.py::I7",
+      "preserved": true
+    },
+    "I8": {
+      "evidence": "reference/tests/test_constitution.py::I8",
+      "preserved": true
+    },
+    "I9": {
+      "evidence": "reference/tests/test_constitution.py::I9",
+      "preserved": true
+    }
+  },
+  "compatibility": {
+    "certificate_digest": "4444444444444444444444444444444444444444444444444444444444444444",
+    "historical_roots": [
+      "3333333333333333333333333333333333333333333333333333333333333333"
+    ],
+    "replay_root": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "kind": "implementation",
+  "proof": {
+    "artifact_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "system": "python-checker",
+    "verifiers": [
+      {
+        "name": "verifier-a",
+        "result": "verified",
+        "transcript_digest": "1111111111111111111111111111111111111111111111111111111111111111",
+        "version": "1.0.0"
+      },
+      {
+        "name": "verifier-b",
+        "result": "verified",
+        "transcript_digest": "2222222222222222222222222222222222222222222222222222222222222222",
+        "version": "1.0.0"
+      }
+    ]
+  },
+  "summary": "add a read-only event kind for checkpoints (example only)",
+  "target_layer": "L2"
+}

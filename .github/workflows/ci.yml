@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e reference/
+          pip install pytest
+
+      - name: Conformance suite
+        run: python -m pytest -q
+        working-directory: reference
+
+      - name: CLI contract smoke test
+        run: |
+          set -eu
+          causal --quiet init --out /tmp/chain.json
+          causal --quiet verify --chain /tmp/chain.json --json > /tmp/verify.json
+          python - <<'PY'
+          import json
+          report = json.load(open('/tmp/verify.json'))
+          assert report['valid'] is True
+          assert [i['id'] for i in report['invariants']] == [f'I{n}' for n in range(1, 10)]
+          print('invariants ok; height', report['height'])
+          PY
+
+      - name: Survival benchmarks
+        run: causal --quiet bench --out /tmp/reports
+
+      - name: Independence index
+        run: |
+          cat > /tmp/net.json <<'JSON'
+          {"operators": [
+            {"id":"op-1","domain":"eu-west","org":"org-a","asn":"as1","energy":"grid-a","storage":"ssd","substrate":"silicon","implementation":"impl-a"},
+            {"id":"op-2","domain":"us-east","org":"org-b","asn":"as2","energy":"grid-b","storage":"hdd","substrate":"optical","implementation":"impl-b"},
+            {"id":"op-3","domain":"ap-south","org":"org-c","asn":"as3","energy":"solar","storage":"tape","substrate":"quantum","implementation":"impl-c"},
+            {"id":"op-4","domain":"sa-east","org":"org-d","asn":"as4","energy":"hydro","storage":"ssd2","substrate":"bio","implementation":"impl-d"}
+          ]}
+          JSON
+          causal --quiet independence --config /tmp/net.json --json
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: survival-reports-${{ matrix.python-version }}
+          path: /tmp/reports/
+          if-no-files-found: warn
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for positive overclaims
+        run: |
+          # Negated uses ("not immortal", "no guaranteed return") are the point of
+          # the documents; only *positive* overclaims fail the build.
+          if grep -rInE '(is|are|will be) (unhackable|immortal)|guaranteed (profit|return|gain)|cannot be destroyed|impossible to (hack|destroy)' \
+              --include='*.md' --include='*.html' . ; then
+            echo "positive overclaim found"; exit 1
+          fi
+      - name: Check normative constants agree
+        run: |
+          python - <<'PY'
+          import re, pathlib
+          text = pathlib.Path('specs/00-constants.md').read_text()
+          assert '10 000 000 CU' in text
+          assert '1 000 000 000 000 000' in text
+          assert '| 128 | 1 000 000 | 10 000 000 |' in text
+          print('constants consistent')
+          PY

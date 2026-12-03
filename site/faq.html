@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ: fourteen honest answers - Causal Network v1.0.0</title>
+<meta name="description" content="Direct answers about deployment, audit status, investment claims, substrate independence, the proof gate, fees, time uncertainty and key loss.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="economics.html">Economics</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="participate.html">Participate</a></li>
+        <li><a href="faq.html" aria-current="page">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="kicker">FAQ</p>
+      <h1>Questions that deserve a straight answer.</h1>
+      <p class="sub">Fourteen answers, including the ones that are simply "no". Where an answer depends
+        on a rule, the rule is named so you can check it.</p>
+    </div>
+
+    <section class="faq" aria-labelledby="questions">
+      <h2 id="questions">Questions and answers</h2>
+
+      <article>
+        <h3>Is v1.0 running anywhere?</h3>
+        <p>No. v1.0 is a reference implementation and a normative specification. There is no mainnet,
+          no testnet, and no public endpoint, and the CLI prints
+          <code>reference build: not for production; see SECURITY.md</code> on every run. Nothing on
+          this site describes a live system.</p>
+      </article>
+
+      <article>
+        <h3>Has the code been audited?</h3>
+        <p>No. No external security review of the kernel, the cryptography, or the economics has been
+          commissioned or completed. The reference signature scheme is a labelled demonstrator, and
+          conformance tests are not a substitute for review by people paid to find faults.</p>
+      </article>
+
+      <article>
+        <h3>Is CU an investment? Can I buy it?</h3>
+        <p>No. CU is not offered for sale here, no market exists, and no price, return, listing,
+          liquidity, or distribution is promised or implied. The economics pages describe arithmetic
+          and specification entries, not an offering. Treat any claim of future value attributed to
+          this project as unauthorised.</p>
+      </article>
+
+      <article>
+        <h3>What does "substrate-agnostic" actually mean?</h3>
+        <p>The kernel is a pure function of state and event: it performs no I/O, reads no clock,
+          contacts no network, and draws no randomness. Any substrate that can represent the state and
+          execute the transition can run it. Substrates that cannot are explicitly out of scope, so the
+          claim is narrower than "runs anywhere" and deliberately so. It is also not a claim of
+          survival in perpetuity or immunity from destruction; no finite system can prove either, so
+          neither is asserted.</p>
+      </article>
+
+      <article>
+        <h3>How can a network work if the kernel never reads a clock?</h3>
+        <p>Time is established outside the kernel. Physical time is the median of at least a quorum of
+          attested substrate timestamps, with a maximum drift of 120 seconds, and epoch advancement is
+          a separate, gated operation. The kernel only ever sees (state, event); the issuance clock and
+          the attestations are handled outside it, under the S-08 rules.</p>
+      </article>
+
+      <article>
+        <h3>What stops money from changing the rules?</h3>
+        <p>Three structural facts, not a promise. Validator weight is the constant 1 for every member
+          and is not a parameter; the action enum contains no vote, proposal, or override variant; and
+          constitutional text is a build artefact identified by <code>protocol_id</code>, not a state
+          field. Wealth can still influence markets and service prices; the protocol removes protocol
+          authority, not economic power.</p>
+      </article>
+
+      <article>
+        <h3>Who approves protocol changes?</h3>
+        <p>Nobody. A change package is admitted only if a verifier can check the proof, the preserved
+          claims, and the historical compatibility certificate:
+          <code>Accept(P) = Verify(Q) &and; Preserve(H) &and; Compatible(C)</code>. There is no
+          committee, no holder vote, and no operator discretion, and a refusal returns the rule id that
+          refused it. A change that cannot be proven safe may not enter the kernel at all; it can exist
+          only as an out-of-kernel extension, where it carries its own risk and cannot inherit the
+          protocol's properties.</p>
+      </article>
+
+      <article>
+        <h3>Is validator weight really equal, and can membership be bought?</h3>
+        <p>Weight is the constant 1 for every validator, independent of balance, always. Membership is
+          not purchasable, and finality requires at least four validators; below that, finality halts.
+          Quorum is 2/3 + 1 of the validator set, and two certificates for one height are treated as a
+          provable fault.</p>
+      </article>
+
+      <article>
+        <h3>Are fees burned?</h3>
+        <p>No. <code>BURN_ALLOWED = 0</code>. Fees route 100 percent to the resource providers that did
+          the metered work, pro rata to gas, and a fee that cannot be routed is held in
+          <code>escrow_fees</code>. The sum of all balances plus escrow is invariant under any fee
+          operation, so a fee is a transfer, never a destruction.</p>
+      </article>
+
+      <article>
+        <h3>What happens when nodes cannot agree on the time?</h3>
+        <p>Issuance stops. An epoch advances only if more than 2/3 of the supplied attestations agree
+          within <code>MAX_DRIFT = 120 s</code> and the next cap in the schedule is reached. Otherwise
+          the command exits 3 with <code>refused: S08-time-uncertain</code> and no units are released.
+          The network may still order and finalise non-issuance operations locally, but it must not
+          claim global finality.</p>
+      </article>
+
+      <article>
+        <h3>Can the 10,000,000 CU cap be changed?</h3>
+        <p>Only through Proof-Gated Evolution, which is to say by producing a new normative text, a
+          re-derived <code>protocol_id</code>, and a verifier transcript that anyone can re-run
+          (C-10). The seven-entry schedule is a fixed-length array in the kernel, not data a
+          transaction, vote, or operator can edit, and there is no fast path or emergency override.</p>
+      </article>
+
+      <article>
+        <h3>Do I have to trust anyone to verify?</h3>
+        <p>No. Verification is computable from public data alone, with no privileged input, no API key,
+          and no trusted third party; the test suite runs it with networking disabled and requires
+          identical results. Correctness and availability are separate properties, though: a network can
+          be verifiably correct and still be offline.</p>
+      </article>
+
+      <article>
+        <h3>Why does <code>keygen</code> produce something insecure?</h3>
+        <p>Because the reference implementation must run on the standard library alone. It ships a
+          clearly labelled HMAC-SHA256 demonstrator, and any artefact it produces is marked
+          <code>"alg": "hmac-sha256-demo"</code> and reported by <code>verify</code> as a
+          <code>demo-cryptography</code> warning. Production deployments must bind a post-quantum
+          adapter per S-06; a warning of that kind blocks a mainnet claim rather than making a chain
+          invalid.</p>
+      </article>
+
+      <article>
+        <h3>Can I lose my units?</h3>
+        <p>Yes. Ownership freedom means the protocol will not burn, decay, freeze, or expire your
+          balance, but it cannot protect you from a falling market price, fraud, or losing a key. Key
+          recovery is designed to be multi-path and non-custodial; it is not designed to be impossible
+          to lose access.</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">Where to check an answer</h2>
+      <ul class="links">
+        <li><a href="../CONSTITUTION.md">The Constitution, articles C-0 to C-10</a><span class="path">../CONSTITUTION.md</span></li>
+        <li><a href="../specs/00-CONSTANTS.md">S-00 canonical constants</a><span class="path">../specs/00-CONSTANTS.md</span></li>
+        <li><a href="../specs/13-cli-reference.md">S-13 CLI contract and exit codes</a><span class="path">../specs/13-cli-reference.md</span></li>
+        <li><a href="architecture.html">Layer by layer responsibilities</a><span class="path">site/architecture.html</span></li>
+        <li><a href="economics.html">Supply, issuance and fees</a><span class="path">site/economics.html</span></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>This site is a summary written for humans. The normative text is in
+      <a href="../CONSTITUTION.md">CONSTITUTION.md</a> and
+      <a href="../specs/00-CONSTANTS.md">specs/00-CONSTANTS.md</a>; if the two disagree, the
+      repository wins.</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="economics.html">Economics</a></li>
+      <li><a href="roadmap.html">Roadmap</a></li>
+      <li><a href="participate.html">Participate</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap: phases 0 to 7 - Causal Network v1.0.0</title>
+<meta name="description" content="Dependency-ordered engineering phases 0 to 7 for Causal Network v1.0.0, with exit gates and no dates. Nothing here is scheduled or funded.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="economics.html">Economics</a></li>
+        <li><a href="roadmap.html" aria-current="page">Roadmap</a></li>
+        <li><a href="participate.html">Participate</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="kicker">Roadmap</p>
+      <h1>Eight phases, ordered by dependency, not by calendar.</h1>
+      <p class="sub">Each phase lists what must exist to enter it and what must be true to leave it.
+        No phase has a date, a budget, or a promised outcome attached.</p>
+    </div>
+
+    <section aria-labelledby="howto">
+      <h2 id="howto">How to read this roadmap</h2>
+      <p>v1.0.0 is the starting point: a normative text and a reference implementation of the kernel,
+        the causal log, the simulator, and the CLI contract. Everything after that is work described
+        as work.</p>
+      <div class="notice">
+        <h2>No schedule, no promises</h2>
+        <ul>
+          <li>No date is assigned to any phase, and none should be inferred.</li>
+          <li>A phase is not "in progress" because it is listed. Nothing here is funded or staffed by
+            this site.</li>
+          <li>Phases can fail. A failed gate means the design changes or the work stops, not that the
+            gate is relaxed.</li>
+          <li>Phase 7 is a decision point, not a launch announcement. No public network exists today.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section aria-labelledby="maturity">
+      <h2 id="maturity">Maturity at v1.0.0</h2>
+      <p>The non-goals of S-13 section 4 are part of the contract: the reference build must not pretend
+        they are present.</p>
+      <div class="table-wrap" role="region" tabindex="0" aria-label="Maturity at v1.0.0, scrollable">
+        <table>
+          <caption>What exists in the reference build, and what is deliberately absent</caption>
+          <thead>
+            <tr><th scope="col">Component</th><th scope="col">State at v1.0.0</th><th scope="col">Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Kernel and causal log</th><td>Reference implementation</td><td>Pure <code>apply</code>, replay from genesis</td></tr>
+            <tr><th scope="row">Consensus</th><td>Deterministic simulator with quorum certificates</td><td>No production network</td></tr>
+            <tr><th scope="row">Signatures</th><td>Labelled <code>hmac-sha256-demo</code> demonstrator only</td><td>Warns as <code>demo-cryptography</code></td></tr>
+            <tr><th scope="row">Transport and gossip</th><td>Absent</td><td>Non-goal of v1.0</td></tr>
+            <tr><th scope="row">Persistent database and pruning</th><td>Absent</td><td>Non-goal of v1.0</td></tr>
+            <tr><th scope="row">RPC, HTTP API, wallet GUI</th><td>Absent</td><td>Non-goal of v1.0</td></tr>
+            <tr><th scope="row">Public deployment</th><td>None</td><td>No mainnet, testnet, or public network</td></tr>
+            <tr><th scope="row">External audit</th><td>None</td><td>No review has been commissioned or completed</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="layer" aria-labelledby="p0">
+      <h2 id="p0"><span class="lid">Phase 0</span> Normative text and reference kernel</h2>
+      <p class="role">Fix the vocabulary before writing more code: nine articles, the constants, the
+        CLI contract, and a kernel pure enough to survive being reimplemented by someone else.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>Constitution C-0 to C-10; S-00 canonical constants; S-13 command
+          surface; a kernel that satisfies <code>test_kernel_is_pure</code>.</dd></div>
+        <div><dt>Exit gate</dt><dd><code>causal digest</code> is reproducible from the normative files;
+          <code>causal init</code> is byte-identical across runs; <code>causal verify</code> replays a
+          genesis fixture and reports every invariant.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>Every later phase grades itself against a moving target.</dd></div>
+      </dl>
+    </section>
+
+    <section class="layer" aria-labelledby="p1">
+      <h2 id="p1"><span class="lid">Phase 1</span> Conformance suite</h2>
+      <p class="role">Make each article falsifiable by a named test, and run those tests in public on
+        every change.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>The article-to-artefact map implemented as executable tests,
+          including the negative tests: <code>test_no_burn_opcode</code>,
+          <code>test_no_governance_opcode</code>, <code>test_proof_gate_rejects_undecidable</code>,
+          <code>test_independence_detects_collusion</code>, <code>test_no_retroactive_edit</code>.</dd></div>
+        <div><dt>Exit gate</dt><dd>CI verifies a published fixture chain on every run, and the
+          transcript is published alongside the change.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>Articles become prose that nobody can check.</dd></div>
+      </dl>
+    </section>
+
+    <section class="layer" aria-labelledby="p2">
+      <h2 id="p2"><span class="lid">Phase 2</span> Independent verifier</h2>
+      <p class="role">A second implementation, written by people who did not write the first, is the
+        only real test of whether the specification is complete.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>A verifier that replays chains offline and agrees on
+          <code>state_root</code> with the reference, including on malformed input that must be
+          rejected.</dd></div>
+        <div><dt>Exit gate</dt><dd><code>MIN_IMPLEMENTATIONS = 2</code> is satisfied by two genuinely
+          separate codebases, and disagreements are resolved by fixing the specification rather than
+          one implementation.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>"Verifiable" means "verifiable by us", which is not the same
+          property.</dd></div>
+      </dl>
+    </section>
+
+    <section class="layer" aria-labelledby="p3">
+      <h2 id="p3"><span class="lid">Phase 3</span> Cryptographic profile</h2>
+      <p class="role">Replace the demonstrator with a post-quantum adapter behind the existing
+        interface, without letting the change masquerade as a new protocol.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>An S-06 adapter (ML-DSA-65 or later), conformance vectors, and
+          the retirement of <code>hmac-sha256-demo</code> from any artefact that could be mistaken for
+          production.</dd></div>
+        <div><dt>Exit gate</dt><dd>No produced artefact carries <code>"alg": "hmac-sha256-demo"</code>
+          unless it is explicitly a test fixture, and <code>verify</code> reports no
+          <code>demo-cryptography</code> warning on production-shaped chains.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>A signature scheme nobody has reviewed becomes load-bearing by
+          accident.</dd></div>
+      </dl>
+    </section>
+
+    <section class="layer" aria-labelledby="p4">
+      <h2 id="p4"><span class="lid">Phase 4</span> Operator and domain distribution</h2>
+      <p class="role">Distribution is measured, not asserted. Ten replicas in one datacenter must score
+        no better than one.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>At least four independent operators across at least three
+          domains, and a published Causal Independence Index with its raw Herfindahl inputs so a
+          reviewer can recompute it by hand.</dd></div>
+        <div><dt>Exit gate</dt><dd><code>D(N) &ge; 0.60</code> measured and published with inputs.
+          Printing the number without inputs is a specification violation.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>Resilience claims become decoration.</dd></div>
+      </dl>
+    </section>
+
+    <section class="layer" aria-labelledby="p5">
+      <h2 id="p5"><span class="lid">Phase 5</span> Transport and consensus network</h2>
+      <p class="role">The largest gap in v1.0: the protocol has no wire. Adding one must not smuggle
+        non-determinism into the kernel.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>Peer discovery, gossip, and a production consensus path that
+          still emits one quorum certificate per height at 2/3 + 1 with equal weight.</dd></div>
+        <div><dt>Exit gate</dt><dd>Two independent implementations interoperate on a shared network,
+          and replaying the resulting log reproduces every historical root.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>Without transport, the causal log is a local data structure and
+          distribution claims stay theoretical.</dd></div>
+      </dl>
+    </section>
+
+    <section class="layer" aria-labelledby="p6">
+      <h2 id="p6"><span class="lid">Phase 6</span> Adversarial review and survival benchmarks</h2>
+      <p class="role">Publish the attacks the system is supposed to survive, the ones it does not, and
+        the evidence for both.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>The eight Causal Survival Benchmarks of S-11, each with attack
+          model, assumptions, measured results, evidence artefacts, limits, discovered failure points,
+          and proposed fixes. An external audit with a published report.</dd></div>
+        <div><dt>Exit gate</dt><dd>Benchmark reports exist for all eight, findings are triaged in
+          public, and no resilience claim is made outside the published <code>D(N)</code>.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>The first serious review happens after people depend on the
+          result.</dd></div>
+      </dl>
+    </section>
+
+    <section class="layer" aria-labelledby="p7">
+      <h2 id="p7"><span class="lid">Phase 7</span> Deployment decision</h2>
+      <p class="role">A gate, not a launch. The question is whether the evidence supports operating a
+        public network at all, and the answer may be no.</p>
+      <dl class="kv">
+        <div><dt>Deliverables</dt><dd>A written decision record covering audit findings, independent
+          implementations, measured independence, and any constitutional changes required. Rule changes
+          follow C-10, including the re-derived <code>protocol_id</code>.</dd></div>
+        <div><dt>Exit gate</dt><dd>Every earlier gate holds at the same time, and the decision is
+          published before any network is announced, not after.</dd></div>
+        <div><dt>Risk if skipped</dt><dd>A deployment becomes the argument for its own safety.</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="fail">
+      <h2 id="fail">What would make the work stop</h2>
+      <p>Some outcomes are not recoverable by adding a phase. They are listed here so that they cannot
+        be quietly redefined later.</p>
+      <ul>
+        <li>A proof gate that turns out to need a discretionary body. That is a contradiction of C-6,
+          not an implementation detail.</li>
+        <li>An audit finding that a state transition can create authority from balance. The article
+          would be false, and the text would have to change rather than the finding.</li>
+        <li>An independence measurement that stays below 0.60 with no path to four independent
+          operators. A resilience claim would then be unsupported.</li>
+        <li>A requirement for a founder key or an emergency override. The constitution calls that a
+          defect in the design, to be documented rather than hacked around.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="next">
+      <h2 id="next">Next</h2>
+      <ul class="links">
+        <li><a href="participate.html">Where a developer, operator, or reviewer can start</a><span class="path">site/participate.html</span></li>
+        <li><a href="architecture.html">The nine layers these phases build</a><span class="path">site/architecture.html</span></li>
+        <li><a href="faq.html">Honest answers to the obvious questions</a><span class="path">site/faq.html</span></li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>This site is a summary written for humans. The normative text is in
+      <a href="../CONSTITUTION.md">CONSTITUTION.md</a> and
+      <a href="../specs/00-CONSTANTS.md">specs/00-CONSTANTS.md</a>; if the two disagree, the
+      repository wins.</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="economics.html">Economics</a></li>
+      <li><a href="roadmap.html">Roadmap</a></li>
+      <li><a href="participate.html">Participate</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

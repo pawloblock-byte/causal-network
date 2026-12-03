@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Participate: developer, operator, reviewer - Causal Network v1.0.0</title>
+<meta name="description" content="How a developer, an independent operator, or a reviewer can start with Causal Network v1.0.0, and what each role is actually asked to do.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="architecture.html">Architecture</a></li>
+        <li><a href="economics.html">Economics</a></li>
+        <li><a href="roadmap.html">Roadmap</a></li>
+        <li><a href="participate.html" aria-current="page">Participate</a></li>
+        <li><a href="faq.html">FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <div class="hero">
+      <p class="kicker">Participate</p>
+      <h1>Three useful roles, none of them promotional.</h1>
+      <p class="sub">A developer can improve the reference build, an operator can make independence
+        measurable, and a reviewer can try to break an article. All three start by reading the
+        normative text.</p>
+    </div>
+
+    <section aria-labelledby="start">
+      <h2 id="start">Before you start</h2>
+      <p>The reference binary is <code>python3 -m causal</code> after
+        <code>pip install -e reference/</code>. It prints one line to stderr on every run:</p>
+      <pre><code>reference build: not for production; see SECURITY.md</code></pre>
+      <p>That line is not boilerplate. Nothing here is deployed, audited, or supported, and the
+        reference implementation exists so that claims can be tested rather than believed.</p>
+      <div class="callout">
+        <p><strong>There is no network to join.</strong> No mainnet, no testnet, no public endpoint, and
+          no allocation process. If a phase of the roadmap is not yet complete, the honest contribution
+          is the work in that phase, not a node on a network that does not exist.</p>
+      </div>
+    </section>
+
+    <section aria-labelledby="developer">
+      <h2 id="developer">If you are a developer</h2>
+      <p>Start with the kernel, because it is the only layer whose correctness can be checked by
+        reasoning rather than argument.</p>
+      <ol>
+        <li>Clone the repository and install the reference package:
+          <code>pip install -e reference/</code>.</li>
+        <li>Run <code>python3 -m causal digest</code> and compare the identifiers to the ones derived
+          from the files you just read. If they differ, you are reading different text.</li>
+        <li>Read the kernel contract and the structural tests before touching the transition function:
+          it may import no networking, time, filesystem, or randomness module.</li>
+        <li>Pick something that changes no rule first: the conformance suite, fixtures, error messages,
+          and the negative tests that assert a refusal.</li>
+        <li>Anything that changes a rule or a constant needs a change package. Acceptance is
+          mechanical, and there is no reviewer to persuade.</li>
+      </ol>
+      <pre><code>python3 -m causal digest
+python3 -m causal init --out genesis.json
+python3 -m causal verify --chain genesis.json --json
+python3 -m causal bench --out reports/</code></pre>
+      <p>Exit codes carry meaning: 0 success, 1 invalid artefact, 2 usage error, 3 refused by a rule,
+        4 capability absent. A refusal must print the rule id, for example
+        <code>refused: G2-compatibility-missing</code>. Never exit 0 after a refusal, and never turn a
+        refusal into a warning.</p>
+    </section>
+
+    <section aria-labelledby="operator">
+      <h2 id="operator">If you are an operator</h2>
+      <p>Operators are the layer that makes independence measurable or meaningless. The specification
+        requires at least four independent operators across at least three domains, and it treats ten
+        replicas under one operator as one replica.</p>
+      <ul>
+        <li>Your substrate must store state, execute the transition, and produce signed time
+          attestations from a clock that stays inside <code>MAX_DRIFT = 120 s</code>.</li>
+        <li>You publish your independence inputs: domain, energy source, software implementation,
+          storage. The index is only a claim when those inputs are visible.</li>
+        <li>You do not control the schedule. Issuance follows the frozen seven-entry table and halts
+          when time is uncertain.</li>
+        <li>Validator membership is not purchasable, and validator weight is the constant 1. There is
+          nothing to stake for influence.</li>
+      </ul>
+      <pre><code>python3 -m causal independence --config network.json --json
+python3 -m causal migrate --chain genesis.json --to substrate-name</code></pre>
+      <p>Before any deployment exists, the useful operator work is the substrate model and the
+        attestation contract: what your hardware can prove about time, and what it cannot. A migration
+        that changes the state root or introduces new authority must be refused, not negotiated.</p>
+    </section>
+
+    <section aria-labelledby="reviewer">
+      <h2 id="reviewer">If you are a reviewer</h2>
+      <p>The constitution is written to be attacked. Each article names a predicate, a test, and a
+        non-claim, so the useful review question is specific: does the test actually test the
+        predicate, and does the non-claim hold?</p>
+      <ol>
+        <li>Check the article-to-artefact map. A test that has disappeared from the map is a deleted
+          article, and deleting an article requires C-10.</li>
+        <li>Run verification with networking disabled. Results must be identical; no API key, account,
+          or permission is involved.</li>
+        <li>Look for the usual leaks: a clock read inside the kernel, a balance check outside transfer
+          and fee payment, any path where a vote or override could exist, a fee that silently
+          disappears, a migration that drops a right.</li>
+        <li>Treat <code>demo-cryptography</code> warnings as blocking. A chain can verify with warnings
+          and still be unfit for a production claim.</li>
+        <li>Report a finding with the article id and a failing input. A refusal with a rule id is a
+          complete bug report.</li>
+      </ol>
+      <p>No permission is needed to verify. That is C-8, and it is the only sense in which this
+        protocol asks to be trusted: it does not.</p>
+    </section>
+
+    <section aria-labelledby="paths">
+      <h2 id="paths">Repository paths</h2>
+      <p>These are relative to the repository root. If you opened this site from a local checkout, the
+        links resolve; otherwise the paths are still the correct reading order.</p>
+      <ul class="links">
+        <li><a href="../CONSTITUTION.md">Constitution, C-1 to C-9</a><span class="path">../CONSTITUTION.md</span></li>
+        <li><a href="../specs/00-CONSTANTS.md">S-00 canonical constants</a><span class="path">../specs/00-CONSTANTS.md</span></li>
+        <li><a href="../specs/13-cli-reference.md">S-13 CLI contract</a><span class="path">../specs/13-cli-reference.md</span></li>
+        <li><a href="../specs/">Specification set, S-00 to S-13</a><span class="path">../specs/</span></li>
+        <li><a href="../whitepaper/">Whitepaper</a><span class="path">../whitepaper/</span></li>
+        <li><span class="small">Reference implementation</span><span class="path">../reference/</span></li>
+        <li><span class="small">Security policy and reporting</span><span class="path">../SECURITY.md</span></li>
+        <li><span class="small">Guides for users and operators</span><span class="path">../docs/guides/</span></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="expect">
+      <h2 id="expect">What this project will not ask of you</h2>
+      <ul>
+        <li>No token purchase, presale, or allocation is offered here. S-00 defines a
+          <code>contributors</code> bucket for verified contribution; that is a specification entry,
+          not an offer or a promise.</li>
+        <li>No referral scheme, no growth targets, and no expectation that you promote anything.</li>
+        <li>No claim that your work creates a price, a market, or a return.</li>
+        <li>No request to trust an operator, a foundation, or a founder key. There is no founder key in
+          the design.</li>
+      </ul>
+      <p>If a contribution cannot be verified by a command that any party can run, it is not yet a
+        contribution to this protocol, however useful it might be elsewhere.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>This site is a summary written for humans. The normative text is in
+      <a href="../CONSTITUTION.md">CONSTITUTION.md</a> and
+      <a href="../specs/00-CONSTANTS.md">specs/00-CONSTANTS.md</a>; if the two disagree, the
+      repository wins.</p>
+    <ul class="footer-links">
+      <li><a href="index.html">Overview</a></li>
+      <li><a href="architecture.html">Architecture</a></li>
+      <li><a href="economics.html">Economics</a></li>
+      <li><a href="roadmap.html">Roadmap</a></li>
+      <li><a href="participate.html">Participate</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
