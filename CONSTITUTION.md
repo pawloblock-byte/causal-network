@@ -203,6 +203,10 @@ one, that situation is a defect in the design and must be documented rather than
 
 ## Appendix — Article-to-artefact map
 
+The executable predicates are named `I1 … I9` and correspond one-to-one to articles
+`C-1 … C-9`: `I1` implements C-1, `I2` implements C-2, and so on. A check named `In` that
+does not correspond to `C-n` is a naming defect, not a new article.
+
 | Article | Predicate | Test | Spec |
 | --- | --- | --- | --- |
 | C-1 | `identity_preserved` | `test_digest_stable_across_rebuild` | S-02 |

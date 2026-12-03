@@ -56,6 +56,7 @@ cd reference && python3 -m pytest -q     # 34 conformance tests
 | C-8 | Transparency | verification is a pure function of public bytes |
 | C-9 | Historical compatibility | append-only log; rights monotone |
 
+The executable checks are named `I1`…`I9` and map one-to-one to C-1…C-9.
 Full text: [CONSTITUTION.md](CONSTITUTION.md).
 
 ## Numbers
