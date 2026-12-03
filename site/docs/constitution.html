@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constitution — Causal Network</title>
+<meta name="description" content="Nine articles, each with a predicate, a test and an explicit non-claim.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../index.html">Overview</a></li>
+<li><a href="../architecture.html">Architecture</a></li>
+<li><a href="../economics.html">Economics</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../participate.html">Participate</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="constitution.html" aria-current="page">Constitution</a></li>
+  <li><a href="whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="specs/00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="specs/01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="specs/02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="specs/03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="specs/04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="specs/05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="specs/06-security.html">S-06 — Security model</a></li>
+  <li><a href="specs/07-economics.html">S-07 — Economics</a></li>
+  <li><a href="specs/08-time.html">S-08 — Causal time</a></li>
+  <li><a href="specs/09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="specs/10-access.html">S-10 — Universal access</a></li>
+  <li><a href="specs/11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="specs/12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="specs/13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="guides/getting-started.html">Getting started</a></li>
+  <li><a href="guides/user-guide.html">User guide</a></li>
+  <li><a href="guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="guides/glossary.html">Glossary</a></li>
+  <li><a href="guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="changelog.html">Changelog</a></li>
+  <li><a href="code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="contributing.html">Contributing</a></li>
+  <li><a href="security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a> / <a href="../docs/index.html">Library</a> / <span>Constitution</span></nav>
+    <article class="docs-article">
+      <h1>Constitution</h1>
+<h1 id="the-causal-network-constitution">The Causal Network Constitution</h1>
+<p><strong>Article set C-1 … C-9, plus C-0 (scope) and C-10 (amendment).</strong>
+Version 1.0.0. Normative. Drafted to be machine-readable, testable, and void where it cannot be.</p>
+<hr />
+<h2 id="c-0-scope-and-honesty-clause">C-0 — Scope and honesty clause</h2>
+<p>This Constitution defines what the Causal Network <strong>is</strong>, not what it promises. It is written so that
+each article maps to (a) a predicate over states, (b) an executable test, and (c) a specification
+section. Any article that cannot be mapped this way is struck from the text rather than kept as
+decoration.</p>
+<p>It is a constraint on the design that the following cannot be proven for any finite system and are
+therefore never claimed: physical immortality, immunity from destruction, universal substrate
+execution, and safety of any arbitrary change merely because it carries a proof.</p>
+<h2 id="c-1-identity-independence">C-1 — Identity Independence</h2>
+<p><strong>Article.</strong> The identity of the network is a mathematical object — the protocol digest — and not a
+company, a server, a chain, a coin ticker, or any physical medium.</p>
+<p><strong>Definition.</strong> Constants are stated in S-00 §7. Identity is preserved under a transition
+<code>a → b</code> when:</p>
+<div class="code-wrap"><pre><code>protocol_id(a) = protocol_id(b)  ∧  state_root(a) = state_root(b)  ∧  rights(a) ⊆ rights(b)
+</code></pre></div>
+<p><strong>Enforcement.</strong> <code>causal digest</code> recomputes the digest from the normative files. <code>causal verify</code>
+rejects any chain whose stored <code>protocol_id</code> differs from the recomputed one. <code>causal migrate</code>
+refuses to issue a continuity certificate if the state root, the rights set, or the authority set
+changes.</p>
+<p><strong>Non-claim.</strong> Preserving identity does not preserve <em>availability</em>. A network can be correct and
+still be offline.</p>
+<h2 id="c-2-substrate-independence">C-2 — Substrate Independence</h2>
+<p><strong>Article.</strong> The kernel is a pure function of <code>(state, event)</code>. It must be executable on silicon,
+optical, biological, or quantum substrates whenever a substrate can represent the state and execute
+the transition, and it may not depend on any property of a particular substrate.</p>
+<p><strong>Definition.</strong> For every event <code>e</code>: <code>apply(s, e)</code> performs no I/O, reads no clock, contacts no
+network, and is deterministic. Formally, the reference kernel is a total function
+<code>apply : S × E → S ∪ {⊥}</code>.</p>
+<p><strong>Enforcement.</strong> Structural test <code>test_kernel_is_pure</code>: the kernel module imports no networking,
+time, filesystem, or randomness module, and replaying the same event log twice on two fresh
+processes yields byte-identical <code>state_root</code>.</p>
+<p><strong>Non-claim.</strong> A substrate that cannot store the state or cannot run the rules is out of scope, and
+the protocol says so instead of pretending otherwise.</p>
+<h2 id="c-3-rule-non-monopoly">C-3 — Rule Non-Monopoly</h2>
+<p><strong>Article.</strong> No amount of currency, compute, storage, or validator count confers the power to change
+the rules. Economic weight may buy throughput and storage; it may never buy the text of the
+Constitution.</p>
+<p><strong>Definition.</strong> The state transition function contains no operation whose effect depends on
+<code>balance</code> except value transfer and fee payment. Constitutional text is not a state field: it is a
+build artefact identified by <code>protocol_id</code>, and a change to it produces a <em>different</em>
+<code>protocol_id</code> unless admitted through C-6.</p>
+<p><strong>Enforcement.</strong> Tests <code>test_no_balance_weighted_authority</code> (validator weight is the constant 1 for
+every member) and <code>test_no_governance_opcode</code> (the action enum has no vote/proposal/override
+variant).</p>
+<p><strong>Non-claim.</strong> Wealth still influences markets, lobbying, and service prices. This article removes
+protocol authority, not economic power.</p>
+<h2 id="c-4-ownership-freedom">C-4 — Ownership Freedom</h2>
+<p><strong>Article.</strong> Holding, accumulating, or transferring Causal Units is never penalised. There is no
+balance decay, no demurrage, no inactivity tax, no burn, and no balance-linked privilege.</p>
+<p><strong>Definition.</strong> The set of state-changing operations contains no operation <code>burn</code>, <code>decay</code>, <code>expire</code>,
+or <code>freeze</code> applicable to a user balance. For every fee operation:
+<code>Σ balances + escrow</code> is invariant.</p>
+<p><strong>Enforcement.</strong> <code>test_no_burn_opcode</code>, <code>test_fee_is_redistribution</code>, and a monotonicity property
+test: replaying a chain with an added wall-clock delay cannot change any balance.</p>
+<p><strong>Non-claim.</strong> A holder may still lose value through market price, fraud, or key loss. Freedom of
+ownership is not a price guarantee.</p>
+<h2 id="c-5-fixed-supply">C-5 — Fixed Supply</h2>
+<p><strong>Article.</strong> The maximum supply is 10 000 000 CU and the issuance schedule is the frozen seven-entry
+table of S-00 §2.1.</p>
+<p><strong>Definition.</strong> At every state:
+<code>released + locked = 10^15 atoms</code>, <code>released</code> equals the cumulative cap of the current epoch, and
+no event may increase either side beyond the schedule.</p>
+<p><strong>Enforcement.</strong> <code>test_supply_conserved_under_all_actions</code> fuzzes 10 000 random action sequences and
+asserts the identity; <code>test_issuance_requires_time_attestation</code> asserts that a missing quorum of time
+attestations blocks release instead of estimating it.</p>
+<p><strong>Non-claim.</strong> Fixed supply says nothing about price, liquidity, or distribution fairness.</p>
+<h2 id="c-6-proof-gated-evolution">C-6 — Proof-Gated Evolution</h2>
+<p><strong>Article.</strong> A change enters the kernel only if it carries a verifiable proof that it preserves
+C-1…C-5, C-7…C-9. There is no discretionary body that can accept or reject a change, and no holder
+vote.</p>
+<p><strong>Definition.</strong> A package <code>P = (A, H, Q, C)</code> is admissible iff</p>
+<div class="code-wrap"><pre><code>Accept(P) = Verify(Q) ∧ Preserve(H) ∧ Compatible(C)
+</code></pre></div>
+<p>where <code>A</code> are declared assumptions, <code>H</code> the preserved claims, <code>Q</code> the proof artefact with an
+independent verifier result, and <code>C</code> a certificate replaying historical state roots.</p>
+<p>Three classes, from S-04:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contradicts a constitutional article</td>
+<td>Deterministic refusal</td>
+</tr>
+<tr>
+<td>Proves preservation of every article</td>
+<td>Admissible under the declared transition rules</td>
+</tr>
+<tr>
+<td>Cannot be proven safe</td>
+<td>May not enter the kernel; may exist only as an out-of-kernel extension</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Enforcement.</strong> <code>causal change</code> returns accepted/refused mechanically, with the refusing rule id.
+<code>test_proof_gate_rejects_undecidable</code>, <code>test_gate_ignores_balance_and_operator_count</code>.</p>
+<p><strong>Non-claim.</strong> A proof is only as good as its specification and its verifier. The gate removes
+discretion, not fallibility, which is why S-04 requires independent verifier implementations and
+specification audit.</p>
+<h2 id="c-7-no-single-point-of-failure">C-7 — No Single Point of Failure</h2>
+<p><strong>Article.</strong> State, specifications, and the ability to rebuild must be independently distributed. A
+network whose ten replicas sit in one datacenter is not distributed in the sense of this article.</p>
+<p><strong>Definition.</strong> Rebuildability = <code>f(distinct domains, distinct operators, distinct implementations)</code>.
+The Causal Independence Index <code>D(N)</code> of S-12 is the published measure, and a resilience claim
+requires <code>D(N) ≥ 0.60</code> together with its raw inputs.</p>
+<p><strong>Enforcement.</strong> <code>causal independence</code> refuses to print a number without inputs;
+<code>test_independence_detects_collusion</code> asserts that ten replicas under one operator score no better
+than one.</p>
+<p><strong>Non-claim.</strong> Independence reduces correlated failure; it does not eliminate it.</p>
+<h2 id="c-8-transparency-and-independent-verification">C-8 — Transparency and Independent Verification</h2>
+<p><strong>Article.</strong> Any party may verify the state and any operation without asking permission from any
+central actor.</p>
+<p><strong>Definition.</strong> <code>verify(chain) → {valid, invariants, state_root}</code> is computable from public data
+alone with no privileged input, no API key, and no trusted third party. The kernel and its proofs
+are published.</p>
+<p><strong>Enforcement.</strong> <code>test_verification_is_offline</code> runs verification with networking disabled and
+asserts identical results; CI verifies a published fixture chain on every run.</p>
+<p><strong>Non-claim.</strong> Transparency of the protocol does not imply transparency of users. Personal data is
+not required for verification and must not be collected for it (C-9).</p>
+<h2 id="c-9-historical-compatibility-and-rights">C-9 — Historical Compatibility and Rights</h2>
+<p><strong>Article.</strong> No update may erase a valid right, rewrite a proven history, or quietly create an
+authority that did not exist before. A user's identity is separable from a user's assets; losing a
+device must not mean losing ownership by default.</p>
+<p><strong>Definition.</strong> Two sub-articles:</p>
+<ul>
+<li><strong>C-9a (history).</strong> The event log is append-only and hash-linked; any state at height <code>h</code> is
+  reproducible from genesis. A new release must reproduce every historical <code>state_root</code>.</li>
+<li><strong>C-9b (rights).</strong> The rights surface — ownership, data ownership, access, delegation, transfer of
+  responsibility, continuity after a provider disappears — is independent of the currency layer.
+  Migrations must satisfy <code>rights(a) ⊆ rights(b)</code>.</li>
+</ul>
+<p><strong>Enforcement.</strong> <code>test_replay_reproduces_all_historical_roots</code>,
+<code>test_migration_cannot_drop_rights</code>, <code>test_no_retroactive_edit</code> (editing any past event changes the
+root and is detected).</p>
+<p><strong>Non-claim.</strong> Key loss is still a real risk; recovery is designed to be multi-path and
+non-custodial, not impossible.</p>
+<h2 id="c-10-amendment">C-10 — Amendment</h2>
+<p><strong>Article.</strong> This document changes only by producing a new normative text, re-deriving <code>protocol_id</code>,
+and demonstrating — with a verifier that anyone can run — that each of C-1…C-9 remains satisfied or
+that the change is an explicit, declared, provable extension of the article set.</p>
+<p><strong>Procedure.</strong></p>
+<ol>
+<li>Publish the diff of normative files.</li>
+<li>Publish the change package (S-04) with <code>claims</code> covering all nine articles.</li>
+<li>Run the conformance suite locally; publish the transcript.</li>
+<li>Publish the resulting <code>protocol_id</code> and the migration certificate (S-05).</li>
+<li>Only then may a network call itself Causal Network v1.x.</li>
+</ol>
+<p>There is no fast path, no emergency override, and no founder key. If a situation seems to require
+one, that situation is a defect in the design and must be documented rather than hacked around.</p>
+<hr />
+<h2 id="appendix-article-to-artefact-map">Appendix — Article-to-artefact map</h2>
+<p>The executable predicates are named <code>I1 … I9</code> and correspond one-to-one to articles
+<code>C-1 … C-9</code>: <code>I1</code> implements C-1, <code>I2</code> implements C-2, and so on. A check named <code>In</code> that
+does not correspond to <code>C-n</code> is a naming defect, not a new article.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Article</th>
+<th>Predicate</th>
+<th>Test</th>
+<th>Spec</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1</td>
+<td><code>identity_preserved</code></td>
+<td><code>test_digest_stable_across_rebuild</code></td>
+<td>S-02</td>
+</tr>
+<tr>
+<td>C-2</td>
+<td><code>kernel_pure</code></td>
+<td><code>test_kernel_is_pure</code>, <code>test_deterministic_replay</code></td>
+<td>S-01</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td><code>no_balance_authority</code></td>
+<td><code>test_no_balance_weighted_authority</code></td>
+<td>S-03, S-07</td>
+</tr>
+<tr>
+<td>C-4</td>
+<td><code>no_destruction</code></td>
+<td><code>test_fee_is_redistribution</code>, <code>test_no_decay</code></td>
+<td>S-07</td>
+</tr>
+<tr>
+<td>C-5</td>
+<td><code>supply_conserved</code></td>
+<td><code>test_supply_conserved_under_all_actions</code></td>
+<td>S-07</td>
+</tr>
+<tr>
+<td>C-6</td>
+<td><code>accept(P)</code></td>
+<td><code>test_proof_gate_rejects_undecidable</code></td>
+<td>S-04</td>
+</tr>
+<tr>
+<td>C-7</td>
+<td><code>D(N) ≥ 0.60</code></td>
+<td><code>test_independence_detects_collusion</code></td>
+<td>S-12</td>
+</tr>
+<tr>
+<td>C-8</td>
+<td><code>offline_verification</code></td>
+<td><code>test_verification_is_offline</code></td>
+<td>S-01, S-03</td>
+</tr>
+<tr>
+<td>C-9</td>
+<td><code>rights_monotone</code>, <code>history_reproducible</code></td>
+<td><code>test_replay_reproduces_all_historical_roots</code></td>
+<td>S-09</td>
+</tr>
+</tbody>
+</table></div>
+<p>This map is itself normative: a test that disappears from this table is a deleted article, and a
+deleted article requires C-10.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/CONSTITUTION.md">CONSTITUTION.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="whitepaper.html"><span>Previous</span>Whitepaper v1.0</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../architecture.html">Architecture</a></li>
+        <li><a href="../economics.html">Economics</a></li>
+        <li><a href="../roadmap.html">Roadmap</a></li>
+        <li><a href="../participate.html">Participate</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-03 — Causal consensus — Causal Network</title>
+<meta name="description" content="S-03 — Causal consensus">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="03-consensus.html" aria-current="page">S-03 — Causal consensus</a></li>
+  <li><a href="04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="06-security.html">S-06 — Security model</a></li>
+  <li><a href="07-economics.html">S-07 — Economics</a></li>
+  <li><a href="08-time.html">S-08 — Causal time</a></li>
+  <li><a href="09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="10-access.html">S-10 — Universal access</a></li>
+  <li><a href="11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="../guides/getting-started.html">Getting started</a></li>
+  <li><a href="../guides/user-guide.html">User guide</a></li>
+  <li><a href="../guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="../guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="../guides/glossary.html">Glossary</a></li>
+  <li><a href="../guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#specification">Specification</a> / <span>S-03 — Causal consensus</span></nav>
+    <article class="docs-article">
+      <h1>S-03 — Causal consensus</h1>
+<h1 id="s-03-causal-consensus-normative">S-03 — Causal Consensus (Normative)</h1>
+<p>Status: Normative. Implements CONSTITUTION C-3, C-7, C-8. Reference code:
+<code>reference/causal/kernel.py</code> (epoch/ordering), <code>reference/causal/bench.py</code> (partition).</p>
+<hr />
+<h2 id="1-what-consensus-has-to-decide-here">1. What consensus has to decide here</h2>
+<p>Three separate questions, often conflated:</p>
+<div class="code-wrap"><pre><code>Valid(s') = P_state ∧ P_causal ∧ P_consensus
+</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Predicate</th>
+<th>Question</th>
+<th>Answered by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>P_state</code></td>
+<td>Is the transition allowed by the rules?</td>
+<td>the kernel (S-01)</td>
+</tr>
+<tr>
+<td><code>P_causal</code></td>
+<td>Is the ordering consistent with happens-before?</td>
+<td>the causal DAG</td>
+</tr>
+<tr>
+<td><code>P_consensus</code></td>
+<td>Did the network agree on finality?</td>
+<td>quorum certificate</td>
+</tr>
+</tbody>
+</table></div>
+<p>A validator that answers only the third question is unsafe. A validator that answers
+only the first is a calculator. All three are required for a state to be final.</p>
+<h2 id="2-validator-set">2. Validator set</h2>
+<ul>
+<li>Every validator has weight <code>1</code>. There is no stake, no delegation, no balance input,
+  and no way to buy membership. This is a constitutional constant (S-00 §4), not a
+  tunable parameter — see C-3.</li>
+<li>Membership is an out-of-band social fact in v1.0: an operator set is published, and
+  changing it is a constitutional act (C-10), not a state transition.</li>
+<li>Minimum size is 4. Below that the network may order and serve local state but MUST NOT
+  claim finality.</li>
+</ul>
+<h2 id="3-quorum-and-finality">3. Quorum and finality</h2>
+<div class="code-wrap"><pre><code>quorum(M) = floor(2M/3) + 1
+</code></pre></div>
+<p>For <code>M = 10</code>, <code>quorum = 7</code>. For <code>M = 4</code>, <code>quorum = 3</code>.</p>
+<p>A certificate is a set of signed statements over the same <code>(height, state_root)</code> from a
+quorum of distinct validators. Finality is the existence of one certificate per height.</p>
+<p><strong>Safety argument (informal).</strong> Two certificates at the same height would require two
+sets of 7 out of 10, which intersect in at least 4 validators. At least one of those must
+have signed both. That validator is a provable equivocator, and the proof is a
+<code>(height, rootA, rootB, sigA, sigB)</code> tuple that any observer can check. The protocol
+treats equivocation as a fault that halts that validator's participation; it does not
+slash balances, because C-4 forbids balance penalties as a class of operations.</p>
+<p><strong>Liveness is not guaranteed.</strong> This is stated, not hidden: enough validators offline and
+the chain simply stops finalising. A network that promises liveness under arbitrary
+failure is lying or is assuming synchrony it cannot enforce.</p>
+<h2 id="4-three-operating-modes">4. Three operating modes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Trigger</th>
+<th>Required behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>quorum reachable, clocks healthy</td>
+<td>order, finalise, release on schedule</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>two sides each below quorum</td>
+<td>both sides keep local state, refuse finality; no conflicting certificates</td>
+</tr>
+<tr>
+<td>Total outage</td>
+<td>no quorum anywhere</td>
+<td>local read-only + local operation queue; NO global finality claim</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rule: it is always preferable to stop than to produce two final histories. <code>T2</code> in S-11
+shows that the quorum arithmetic leaves no split that finalises twice: for 10 validators,
+the largest finalising side is 7 and the other is 3.</p>
+<h2 id="5-causal-ordering">5. Causal ordering</h2>
+<ul>
+<li>Each event names its parents; <code>logical_time</code> is derived, never asserted by the sender.</li>
+<li>Two events with no ancestor relation are concurrent. Ordering them by wall clock is
+  forbidden: there is no global clock to appeal to, and the protocol refuses to pretend.</li>
+<li>Conflicting events at the same height are resolved by the canonical rule in S-08 §2:
+  the event whose digest sorts first wins, among those with a full certificate. This is
+  arbitrary but <em>publically computable</em>, which is what matters.</li>
+</ul>
+<h2 id="6-sybil-resistance">6. Sybil resistance</h2>
+<p>Weight is equal, so Sybil resistance cannot come from stake. It comes from the admission
+process for the validator set: operators must be independent per S-12 (distinct domain,
+organisation, energy, software), and membership growth is a published, reviewable act.
+This is the honest weak point of an equal-weight design, and it is named here rather than
+papers over: a set of "10 validators" that are 10 processes on one laptop is one
+validator wearing a costume. S-12's independence index exists precisely to measure that.</p>
+<h2 id="7-what-v10-actually-implements">7. What v1.0 actually implements</h2>
+<p>The reference build implements the deterministic bookkeeping — equal weights, quorum
+arithmetic, the three modes, the equivocation check, causal parents, and the partition
+simulation. It does <strong>not</strong> implement message transport, signature aggregation over a
+network, or a live validator daemon. Those are Phase 2 (S-11 roadmap in the whitepaper)
+and the CLI refuses to pretend: there is no <code>node serve</code> command in v1.0.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/specs/03-consensus.md">specs/03-consensus.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="02-identity.html"><span>Previous</span>S-02 — Causal identity</a>
+<a class="next" href="04-proof-gated-evolution.html"><span>Next</span>S-04 — Proof-gated evolution</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

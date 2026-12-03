@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — Causal Network</title>
+<meta name="description" content="Glossary">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="../specs/00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="../specs/01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="../specs/02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="../specs/03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="../specs/04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="../specs/05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="../specs/06-security.html">S-06 — Security model</a></li>
+  <li><a href="../specs/07-economics.html">S-07 — Economics</a></li>
+  <li><a href="../specs/08-time.html">S-08 — Causal time</a></li>
+  <li><a href="../specs/09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="../specs/10-access.html">S-10 — Universal access</a></li>
+  <li><a href="../specs/11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="../specs/12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="../specs/13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="getting-started.html">Getting started</a></li>
+  <li><a href="user-guide.html">User guide</a></li>
+  <li><a href="operator-guide.html">Operator guide</a></li>
+  <li><a href="developer-guide.html">Developer guide</a></li>
+  <li><a href="glossary.html" aria-current="page">Glossary</a></li>
+  <li><a href="faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#guides">Guides</a> / <span>Glossary</span></nav>
+    <article class="docs-article">
+      <h1>Glossary</h1>
+<h1 id="glossary">Glossary</h1>
+<p>One or two sentences each, alphabetical. Normative definitions
+live in <code>specs/</code>; this page is the reading aid, not the source.</p>
+<p><strong>Atom.</strong> The smallest indivisible unit of value, <code>1</code> by
+definition (S-00 §1). Balances are stored as integers of atoms;
+100 000 000 atoms make one CU.</p>
+<p><strong>Base fee.</strong> The per-gas price of inclusion, bounded between 1
+and 1000 atoms per gas and adjusted by a factor of 8 toward a 50 %
+fullness target (S-00 §3). It prices work; it never destroys the
+proceeds.</p>
+<p><strong>Causal DAG.</strong> The append-only, hash-linked graph of events in
+which edges mean "happened before". It is the only history the
+system recognises, and any state at any height is reproducible
+from its genesis (C-9a).</p>
+<p><strong>Causal Independence Index.</strong> <code>D(N)</code> in <code>[0,1]</code>, the published
+measure of how independently a network's replicas fail (S-12).
+A resilience claim requires <code>D ≥ 0.60</code> published together with its
+raw inputs.</p>
+<p><strong>Causal Survival Benchmarks.</strong> The eight tests that measure
+whether the design survives its stated attack models (S-11). Run
+them with <code>causal bench --out DIR</code>.</p>
+<p><strong>Causal Unit (CU).</strong> The displayed denomination, <code>10^8</code> atoms
+(S-00 §1). It is a unit of account in a local chain file, not a
+tradable instrument in v1.0.</p>
+<p><strong>Chain file.</strong> The file created by <code>causal init</code> and appended to by
+<code>causal transfer</code>, holding the event log and current state. It is a
+document you copy, not a database you maintain (S-13 §3.2). Its
+byte format is implementation-defined; only its contents are fixed.</p>
+<p><strong>Change package.</strong> The structured artefact submitted to the
+proof gate: <code>change_id</code>, <code>target_layer</code>, <code>assumptions</code>, <code>claims</code>,
+<code>proof</code>, <code>compatibility</code>, <code>kind</code> (S-13 §3.8). Its acceptance is
+computed, never voted on.</p>
+<p><strong>change_id.</strong> <code>sha256("change:" || canonical(change_package))</code>,
+which pins a proposal to its exact text (S-00 §7).</p>
+<p><strong>Compatibility certificate.</strong> A certificate replaying historical
+state roots to show a change reproduces the past. Missing it is
+the classic refusal, <code>G2-compatibility-missing</code>.</p>
+<p><strong>Continuity certificate.</strong> The artefact issued by <code>causal
+migrate</code> when a substrate transition preserves the state root and
+introduces no new authority (C-1, S-05).</p>
+<p><strong>CSTP.</strong> The Causal Substrate Transition: moving execution to a
+different substrate while preserving <code>state_root</code> and the rights
+set (S-05). The source substrate is never invalidated by the
+transition.</p>
+<p><strong>Demo cryptography.</strong> The <code>"alg": "hmac-sha256-demo"</code> key scheme
+shipped so the reference build runs on the standard library
+alone. It is explicitly insecure; production must bind a
+post-quantum adapter such as ML-DSA-65 (S-06).</p>
+<p><strong>Domain.</strong> An independently failing environment — a legal
+jurisdiction, a datacenter region, a power grid, an
+administrative boundary. Distinct domains are an input to the
+independence index, not a marketing adjective (S-00 §6).</p>
+<p><strong>Epoch.</strong> A release interval measured in years from genesis,
+indexed 0 to 128 by the frozen seven-entry schedule (S-00 §2.1).
+An epoch advances only when time is attested by a quorum.</p>
+<p><strong>Escrow.</strong> A holding account for value that cannot yet be routed,
+including <code>escrow_fees</code>. Value in escrow stays inside <code>released</code>
+and counts toward the supply identity, never as destruction
+(S-00 §3).</p>
+<p><strong>Event.</strong> One signed, append-only transition in the causal DAG.
+Applying events in order is the only way state comes into
+existence.</p>
+<p><strong>Finality.</strong> The property that one quorum certificate exists for
+a height. Two conflicting certificates at one height are a
+provable fault, not a preference (S-00 §4).</p>
+<p><strong>Gas.</strong> An integer count of abstract computation steps, metering
+what a transition costs (S-00 §1). One gas is one step; there is
+no floating-point pricing.</p>
+<p><strong>genesis_id.</strong> <code>sha256(protocol_id || canonical(genesis_allocation)
+|| canonical(issuance_schedule))</code>, pinning a chain to one genesis
+(S-00 §7).</p>
+<p><strong>Happens-before.</strong> The partial order induced by the causal DAG.
+Two events are concurrent when neither happens before the other,
+which is exactly when a network cannot assert global finality.</p>
+<p><strong>Herfindahl index.</strong> The sum of squared shares used as the raw
+input to each independence sub-index. Publishing <code>D</code> without these
+inputs is a specification violation (S-13 §3.10).</p>
+<p><strong>Independent operator.</strong> A distinct legal and operational entity
+running nodes. <code>MIN_OPERATORS</code> is 4; ten nodes under one operator
+count as one (S-00 §6, C-7).</p>
+<p><strong>Invariant.</strong> One of the nine properties I1–I9 that every state
+must satisfy. <code>causal verify</code> evaluates them all and reports one
+result per invariant, not a single boolean.</p>
+<p><strong>Kernel.</strong> The pure function <code>apply(state, event)</code>, which does no
+I/O, reads no clock, contacts no network and is deterministic
+(C-2). Everything else in the system is a client of it.</p>
+<p><strong>Proof gate.</strong> The mechanical acceptance test
+<code>Accept(P) = Verify(Q) ∧ Preserve(H) ∧ Compatible(C)</code> (C-6, S-04).
+It replaces discretion with a verifier result and a rule id.</p>
+<p><strong>protocol_id.</strong> <code>sha256</code> over the canonical normative files
+(S-00 §7). Editing any of them changes the identifier, which is
+how a fork is prevented from posing as the same protocol.</p>
+<p><strong>Quorum certificate.</strong> The signed evidence, from more than 2/3 of
+the validator set, that a height is final. Validators have equal
+weight, so a certificate counts members, not balances.</p>
+<p><strong>State root.</strong> The Merkle root over sorted <code>(address, balance)</code>
+pairs, domain-tagged <code>"state:"</code> (S-00 §7). Equal roots mean equal
+balances, which is the whole basis of independent verification.</p>
+<p><strong>Substrate.</strong> Whatever physically executes the kernel — silicon,
+optical, biological, quantum (C-2). The protocol constrains the
+transition, not the medium.</p>
+<p><strong>Time attestation.</strong> A substrate's signed claim about the current
+timestamp, usable only within <code>MAX_DRIFT</code> (120 s) of the median of
+a quorum (S-00 §5). No quorum of attestations means no issuance.</p>
+<p><strong>Validator weight.</strong> The constant <code>1</code> assigned to every validator
+(S-00 §4). It is a constitutional constant, not a parameter, and
+no state field may make it depend on a balance.</p>
+<p><strong>Warning.</strong> A non-fatal finding in <code>verify</code> output, such as
+<code>demo-cryptography</code>. Warnings do not clear <code>valid</code>, but they do
+block any mainnet claim (S-13 §3.7).</p>
+<p>See also <a href="getting-started.html">GETTING-STARTED.md</a> for the commands
+that produce these artefacts, and <a href="faq.html">FAQ.md</a> for the blunt
+version.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/docs/guides/GLOSSARY.md">docs/guides/GLOSSARY.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="developer-guide.html"><span>Previous</span>Developer guide</a>
+<a class="next" href="faq.html"><span>Next</span>Questions and answers</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

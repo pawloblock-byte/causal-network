@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-10 — Universal access — Causal Network</title>
+<meta name="description" content="S-10 — Universal access">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="06-security.html">S-06 — Security model</a></li>
+  <li><a href="07-economics.html">S-07 — Economics</a></li>
+  <li><a href="08-time.html">S-08 — Causal time</a></li>
+  <li><a href="09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="10-access.html" aria-current="page">S-10 — Universal access</a></li>
+  <li><a href="11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="../guides/getting-started.html">Getting started</a></li>
+  <li><a href="../guides/user-guide.html">User guide</a></li>
+  <li><a href="../guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="../guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="../guides/glossary.html">Glossary</a></li>
+  <li><a href="../guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#specification">Specification</a> / <span>S-10 — Universal access</span></nav>
+    <article class="docs-article">
+      <h1>S-10 — Universal access</h1>
+<h1 id="s-10-universal-access-normative">S-10 — Universal Access (Normative)</h1>
+<p>Status: Normative. Implements the inclusivity priority of the founding brief.</p>
+<hr />
+<h2 id="1-what-inclusivity-has-to-mean">1. What inclusivity has to mean</h2>
+<p>Not "anyone may create a wallet". That is table stakes. It means: the network does not
+require a powerful device, a stable connection, a single provider, fluency in English, or
+knowledge of blockchain internals in order to hold, verify, or move value.</p>
+<h2 id="2-five-access-levels">2. Five access levels</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Who</th>
+<th>Needs</th>
+<th>Does not need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Basic</td>
+<td>holder</td>
+<td>phone, 2G, ~50 MB storage</td>
+<td>understanding gas, DAGs, or graphs</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>app user</td>
+<td>contracts, apps</td>
+<td>running a node</td>
+</tr>
+<tr>
+<td>Advanced</td>
+<td>heavy user</td>
+<td>storage, compute</td>
+<td>operating infrastructure</td>
+</tr>
+<tr>
+<td>Infrastructure</td>
+<td>operator</td>
+<td>server, stable link</td>
+<td>protocol expertise</td>
+</tr>
+<tr>
+<td>Substrate</td>
+<td>researcher</td>
+<td>alternative medium</td>
+<td>permission of the core team</td>
+</tr>
+</tbody>
+</table></div>
+<p>A user at Basic level must be able to: hold, send, receive, verify their own balance, and
+recover from a lost device. Anything above that is optional.</p>
+<h2 id="3-interface-requirements">3. Interface requirements</h2>
+<ul>
+<li><strong>Small screens.</strong> One screen, one action, no hover-only affordances. Numeric entry
+  uses an integer-safe parser; decimals are display sugar, atoms are the truth.</li>
+<li><strong>Low bandwidth.</strong> State proofs, not full history, for light clients.</li>
+<li><strong>Intermittent connectivity.</strong> Queue locally, reconcile on reconnect, never show
+  "confirmed" before finality.</li>
+<li><strong>Multiple languages.</strong> Right-to-left layouts are a requirement, not a plugin.</li>
+<li><strong>Assistive technology.</strong> Semantic elements, keyboard access, text alternatives.</li>
+<li><strong>No silent upgrade.</strong> Every confirmation shows the amount, the fee, and the recipient
+  in full. Truncated addresses are a category of loss.</li>
+</ul>
+<h2 id="4-accessibility-is-a-security-property">4. Accessibility is a security property</h2>
+<p>An interface that hides the fee is a fee attack. One that truncates an address is a
+phishing channel. One that says "done" before finality is a lie that costs money. Usability
+work here is not cosmetic; it is the human-facing part of the threat model.</p>
+<h2 id="5-inclusivity-without-identity-capture">5. Inclusivity without identity capture</h2>
+<p>Universal access must never be implemented as "verify your identity to participate". The
+protocol needs no personal data to verify state (C-8, S-09 §3). Access tiers are about
+resources and interfaces, not about who the person is.</p>
+<h2 id="6-v10-scope">6. v1.0 scope</h2>
+<p>The reference build is a CLI, and a CLI is a developer tool. It does not satisfy §2 by
+itself. What v1.0 delivers is:</p>
+<ul>
+<li>a stable, scriptable contract (<code>S-13</code>) that a wallet can be built against;</li>
+<li>canonical JSON so that a small client can compute the same roots;</li>
+<li>error codes that are safe to display verbatim;</li>
+<li>an explicit list of what is missing: no GUI wallet, no light client, no mobile app,
+  no localisation. Those are Phase 2–6 deliverables and are named as gaps, not shipped
+  as claims.</li>
+</ul>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/specs/10-access.md">specs/10-access.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="09-rights.html"><span>Previous</span>S-09 — Rights and privacy</a>
+<a class="next" href="11-survival-benchmark.html"><span>Next</span>S-11 — Survival benchmarks</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -7,6 +7,8 @@ constant yields a new `protocol_id`.
 ## [1.0.0] — 2026-12-03
 
 ### Added
+- Multi-page documentation site: portal plus a 26-document library generated from the
+  repository Markdown, offline search, sitemap, 404, GitHub Pages deployment.
 - Constitutional text C-0 … C-10 with predicates, tests, and non-claims.
 - Normative specifications S-00 … S-13.
 - Whitepaper: *A Substrate-Agnostic, Self-Replicating Causal Lattice*.

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-09 — Rights and privacy — Causal Network</title>
+<meta name="description" content="S-09 — Rights and privacy">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="06-security.html">S-06 — Security model</a></li>
+  <li><a href="07-economics.html">S-07 — Economics</a></li>
+  <li><a href="08-time.html">S-08 — Causal time</a></li>
+  <li><a href="09-rights.html" aria-current="page">S-09 — Rights and privacy</a></li>
+  <li><a href="10-access.html">S-10 — Universal access</a></li>
+  <li><a href="11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="../guides/getting-started.html">Getting started</a></li>
+  <li><a href="../guides/user-guide.html">User guide</a></li>
+  <li><a href="../guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="../guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="../guides/glossary.html">Glossary</a></li>
+  <li><a href="../guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#specification">Specification</a> / <span>S-09 — Rights and privacy</span></nav>
+    <article class="docs-article">
+      <h1>S-09 — Rights and privacy</h1>
+<h1 id="s-09-rights-and-privacy-normative">S-09 — Rights and Privacy (Normative)</h1>
+<p>Status: Normative. Implements CONSTITUTION C-9b. Reference code:
+<code>reference/causal/kernel.py</code> (<code>rights</code>, <code>nonces</code>), <code>reference/causal/cstp.py</code>.</p>
+<hr />
+<h2 id="1-rights-are-a-separate-layer">1. Rights are a separate layer</h2>
+<p>Ownership of a unit and ownership of a right are different objects. The rights set is
+carried in state and is monotone under transition:</p>
+<div class="code-wrap"><pre><code>rights(genesis) = {
+  ownership, data-ownership, access, delegation,
+  responsibility-transfer, continuity, proof-of-ownership }
+</code></pre></div>
+<p>A transition may add a right; removing one requires a C-10 amendment. The check is
+mechanical (<code>rights(a) ⊆ rights(b)</code>) and is asserted in <code>test_migration_cannot_drop_rights</code>.</p>
+<h2 id="2-what-each-right-means">2. What each right means</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Right</th>
+<th>Meaning</th>
+<th>Not a promise of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ownership</td>
+<td>you control the balance at your address</td>
+<td>price stability</td>
+</tr>
+<tr>
+<td>data-ownership</td>
+<td>you control the payloads you publish</td>
+<td>confidentiality of a public chain</td>
+</tr>
+<tr>
+<td>access</td>
+<td>you can read and verify state without permission</td>
+<td>bandwidth availability</td>
+</tr>
+<tr>
+<td>delegation</td>
+<td>you can authorise another key to act for you</td>
+<td>unlimited scope by default</td>
+</tr>
+<tr>
+<td>responsibility-transfer</td>
+<td>liability for an action can move with an explicit signed act</td>
+<td>anonymity</td>
+</tr>
+<tr>
+<td>continuity</td>
+<td>your assets survive a provider disappearing</td>
+<td>survival if every key is lost</td>
+</tr>
+<tr>
+<td>proof-of-ownership</td>
+<td>you can prove control without revealing the secret</td>
+<td>legal identity verification</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-separation-of-identities">3. Separation of identities</h2>
+<p>Three identifiers never collapse into one:</p>
+<ul>
+<li><strong>protocol identity</strong> — the rule set (<code>protocol_id</code>);</li>
+<li><strong>user identity</strong> — optional and never required for verification;</li>
+<li><strong>asset identity</strong> — balance entries under an address.</li>
+</ul>
+<p>No verification path may require personal data. <code>verify</code> takes bytes, not people. The
+protocol stores no names, no email addresses, no IP addresses and no device identifiers;
+if a future implementation adds metadata, it does so off-chain and outside the kernel.</p>
+<h2 id="4-recovery">4. Recovery</h2>
+<p>Key loss is real, and pretending otherwise is a design flaw disguised as purity. Recovery
+is multi-path and non-custodial:</p>
+<ol>
+<li><strong>Pre-declared delegates</strong> — <code>k-of-n</code> keys you chose in advance, with a delay window.</li>
+<li><strong>Social recovery</strong> — a set of independent guardians who cannot move funds alone.</li>
+<li><strong>Hardware redundancy</strong> — the boring, effective option.</li>
+<li><strong>Succession</strong> — a time-locked, pre-signed transfer that activates only after a declared
+   silence period.</li>
+</ol>
+<p>Each has a failure mode that must be stated: delegates can collude, guardians can be
+tricked, hardware burns, succession can trigger too early. There is no fifth option in
+which a central party restores your account, because that option is custody.</p>
+<h2 id="5-privacy-boundary">5. Privacy boundary</h2>
+<p>The protocol is <strong>not</strong> a privacy chain. Balances and transfers are public by construction,
+because independent verification is a constitutional article (C-8). Privacy features that
+exist are:</p>
+<ul>
+<li>separation of protocol/user/asset identity;</li>
+<li>proof-of-ownership without revealing the secret;</li>
+<li>optional zero-knowledge statements at the application layer (L8), not in the kernel.</li>
+</ul>
+<p>Anyone who needs confidentiality should not put plaintext in a globally replicated public
+log. The documentation says this plainly rather than implying privacy it cannot deliver.</p>
+<h2 id="6-retention">6. Retention</h2>
+<p>The log is append-only (C-9a), so data cannot be deleted by design. A user who publishes a
+payload must assume it is permanent. Tools for encrypting payloads belong to L8 and are
+outside the kernel; the kernel cannot un-publish anything, and pretending otherwise would
+be a false promise in the most literal sense.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/specs/09-rights.md">specs/09-rights.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="08-time.html"><span>Previous</span>S-08 — Causal time</a>
+<a class="next" href="10-access.html"><span>Next</span>S-10 — Universal access</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

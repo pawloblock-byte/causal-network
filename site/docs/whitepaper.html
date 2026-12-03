@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper v1.0 — Causal Network</title>
+<meta name="description" content="The full technical paper: architecture, kernel, consensus, proof gate, economics, roadmap.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../index.html">Overview</a></li>
+<li><a href="../architecture.html">Architecture</a></li>
+<li><a href="../economics.html">Economics</a></li>
+<li><a href="../roadmap.html">Roadmap</a></li>
+<li><a href="../participate.html">Participate</a></li>
+<li><a href="../faq.html">FAQ</a></li>
+<li><a href="../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="constitution.html">Constitution</a></li>
+  <li><a href="whitepaper.html" aria-current="page">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="specs/00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="specs/01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="specs/02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="specs/03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="specs/04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="specs/05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="specs/06-security.html">S-06 — Security model</a></li>
+  <li><a href="specs/07-economics.html">S-07 — Economics</a></li>
+  <li><a href="specs/08-time.html">S-08 — Causal time</a></li>
+  <li><a href="specs/09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="specs/10-access.html">S-10 — Universal access</a></li>
+  <li><a href="specs/11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="specs/12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="specs/13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="guides/getting-started.html">Getting started</a></li>
+  <li><a href="guides/user-guide.html">User guide</a></li>
+  <li><a href="guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="guides/glossary.html">Glossary</a></li>
+  <li><a href="guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="changelog.html">Changelog</a></li>
+  <li><a href="code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="contributing.html">Contributing</a></li>
+  <li><a href="security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Overview</a> / <a href="../docs/index.html">Library</a> / <span>Whitepaper v1.0</span></nav>
+    <article class="docs-article">
+      <h1>Whitepaper v1.0</h1>
+<h1 id="causal-network">Causal Network</h1>
+<h2 id="a-substrate-agnostic-self-replicating-causal-lattice-with-proof-gated-evolution">A Substrate-Agnostic, Self-Replicating Causal Lattice with Proof-Gated Evolution</h2>
+<p><strong>Technical Whitepaper and Formal Constitution — Version 1.0.0</strong></p>
+<hr />
+<h3 id="abstract">Abstract</h3>
+<p>Most distributed ledgers bind their identity to an execution environment: a chain, a
+virtual machine, a set of servers, a company, a ticker. When the environment changes, the
+ledger either forks or dies. This paper specifies a protocol whose identity is a digest of
+its rules rather than a description of its hardware, and whose evolution is gated by proof
+rather than by vote.</p>
+<p>The design rests on nine constitutional articles: identity independence, substrate
+independence, rule non-monopoly, ownership freedom, fixed supply, proof-gated change, no
+single point of failure, transparency, and historical compatibility. Each article is
+stated as a predicate over states, implemented as an executable check, and exercised by a
+named test. Articles that could not be made checkable were removed rather than kept as
+rhetoric.</p>
+<p>The contribution is not a new consensus mechanism. It is a discipline: a small immutable
+core, a mechanically evaluated gate for changes to that core, a substrate transition
+protocol that must preserve the state root, and a set of survival benchmarks that must be
+published with their limits attached.</p>
+<p>Version 1.0.0 is a specification plus a deterministic reference implementation. It is not
+deployed, not audited, and not an investment. Section 14 lists, in detail, what it does
+not claim.</p>
+<hr />
+<h2 id="1-the-problem-stated-precisely">1. The problem, stated precisely</h2>
+<p>A network is usually called "decentralised" when it has many nodes. That is a statement
+about topology, not about survival. The interesting question is different:</p>
+<blockquote>
+<p>If every server, company, and jurisdiction currently running this network disappeared,
+what exactly would remain, and could strangers rebuild it from that?</p>
+</blockquote>
+<p>For most systems the honest answer is: a specification, maybe a Git repository, and a
+community. For most systems that is enough, because they are not claiming more. The claim
+worth engineering is narrower and harder:</p>
+<blockquote>
+<p>Identity does not depend on any particular execution environment, and any transition to
+a new environment must prove that it preserved state, rights, and rules.</p>
+</blockquote>
+<p>This paper takes that sentence as the objective and builds backward from it. Note what it
+does not say: it does not say the network cannot be destroyed, and it does not say any
+medium can run it. Those claims are unprovable, and a design that depends on them is a
+design that lies.</p>
+<h3 id="11-three-questions-that-are-usually-conflated">1.1 Three questions that are usually conflated</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Correct answer</th>
+<th>Common wrong answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Is this transition valid under the rules?</td>
+<td>a state predicate</td>
+<td>"the majority signed it"</td>
+</tr>
+<tr>
+<td>Is this ordering consistent with causality?</td>
+<td>the happens-before DAG</td>
+<td>"the timestamp says so"</td>
+</tr>
+<tr>
+<td>Has the network finalised this history?</td>
+<td>a quorum certificate</td>
+<td>"my node accepted it"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Valid, causally consistent, and final are three different properties. A system that
+answers only one of them is unsafe in a way that is easy to miss until it is expensive.</p>
+<hr />
+<h2 id="2-constitutional-articles">2. Constitutional articles</h2>
+<p>Nine articles, each with a predicate, a test, and a non-claim. The full text is in
+<code>CONSTITUTION.md</code>; the operative summaries follow.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Article</th>
+<th>Predicate</th>
+<th>Non-claim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C-1</td>
+<td>Identity independence</td>
+<td><code>protocol_id(a) = protocol_id(b) ∧ state_root(a) = state_root(b) ∧ rights(a) ⊆ rights(b)</code></td>
+<td>does not preserve availability</td>
+</tr>
+<tr>
+<td>C-2</td>
+<td>Substrate independence</td>
+<td><code>apply</code> is a pure function of <code>(state, event)</code></td>
+<td>a substrate that cannot hold the state is out of scope</td>
+</tr>
+<tr>
+<td>C-3</td>
+<td>Rule non-monopoly</td>
+<td>no op's effect depends on balance except value and fees</td>
+<td>wealth still moves markets</td>
+</tr>
+<tr>
+<td>C-4</td>
+<td>Ownership freedom</td>
+<td>no burn, decay, expiry, or freeze of balances</td>
+<td>does not guarantee price</td>
+</tr>
+<tr>
+<td>C-5</td>
+<td>Fixed supply</td>
+<td><code>released + locked = 10^15</code> atoms, always</td>
+<td>says nothing about distribution</td>
+</tr>
+<tr>
+<td>C-6</td>
+<td>Proof-gated change</td>
+<td><code>Accept(P) = Verify(Q) ∧ Preserve(H) ∧ Compatible(C)</code></td>
+<td>a proof is only as good as its statement</td>
+</tr>
+<tr>
+<td>C-7</td>
+<td>No single point</td>
+<td><code>D(N) ≥ 0.60</code> with published inputs</td>
+<td>reduces correlated failure, does not remove it</td>
+</tr>
+<tr>
+<td>C-8</td>
+<td>Transparency</td>
+<td>verification is a pure function of public bytes</td>
+<td>protocol transparency ≠ user transparency</td>
+</tr>
+<tr>
+<td>C-9</td>
+<td>Historical compatibility</td>
+<td>append-only log; <code>rights</code> monotone under transition</td>
+<td>key loss remains a real risk</td>
+</tr>
+</tbody>
+</table></div>
+<p>The articles are ordered by dependency: C-2 makes C-1 possible, C-6 protects C-3…C-5, and
+C-9 makes the whole thing auditable after the fact.</p>
+<hr />
+<h2 id="3-architecture-nine-layers">3. Architecture: nine layers</h2>
+<div class="code-wrap"><pre><code>L9  Economic            CU · gas · fees · ownership
+L8  Universal app       contracts · compute · storage · services
+L7  Replication         redundancy · recovery · reconstruction · migration
+L6  Security            cryptography · isolation · threat detection
+L5  Proof &amp; verification formal proofs · invariants · checkers
+L4  Causal consensus    ordering · finality · state agreement
+L3  Causal identity     identity invariants · state continuity
+L2  Abstract causal model states · relations · transitions · constraints
+L1  Substrate interface silicon · optical · biological · quantum · future
+</code></pre></div>
+<p>The layers exist to keep four things apart that are usually entangled: <strong>identity</strong>,
+<strong>agreement</strong>, <strong>verification</strong>, and <strong>money</strong>. The economic layer cannot amend the core;
+the application layer cannot rewrite identity; the consensus layer cannot overrule the
+proof gate.</p>
+<p>A layer boundary is real only if crossing it is detectable. Concretely: L9 events cannot
+change constants; L8 code cannot call into L2 internals; L4 cannot declare a state final
+without an L5-verifiable certificate.</p>
+<hr />
+<h2 id="4-the-causal-kernel">4. The causal kernel</h2>
+<p>The kernel is a total function:</p>
+<div class="code-wrap"><pre><code>K = (S, R, T, I, V)
+apply : S × E → S ∪ {⊥}
+</code></pre></div>
+<p>with <code>S</code> the reachable states, <code>R</code> the causal relation, <code>T</code> the transition rules, <code>I</code> the
+invariants, and <code>V</code> the verification procedure. <code>⊥</code> is a refusal that leaves the state
+untouched — refusal is never a partial write.</p>
+<h3 id="41-state">4.1 State</h3>
+<div class="code-wrap"><pre><code>s = (accounts, nonces, released, locked, escrow, epoch, base_fee,
+     genesis_time, last_attested, substrate, protocol_id, rights,
+     changes, network_manifest, events)
+
+state_root = sha256(&quot;state:&quot; || canonical({
+    accounts_merkle, released, locked, escrow,
+    epoch, base_fee, rights, protocol_id }))
+</code></pre></div>
+<p>The substrate name is excluded from the state root on purpose. If it were included, no
+substrate migration could ever preserve identity, and C-1 would be unimplementable rather
+than merely hard.</p>
+<h3 id="42-causality">4.2 Causality</h3>
+<p>An event names a non-empty set of parent digests. Happens-before is the transitive
+closure. Events with no ancestor relation are concurrent, and concurrency is preserved
+rather than resolved by an appeal to a clock nobody owns.</p>
+<p>This is the part most "causal" designs get wrong: they treat every earlier timestamp as a
+cause. Time order is not causal order. Two independent payments are not causes of each
+other just because one arrived first in a log.</p>
+<h3 id="43-transition-example">4.3 Transition example</h3>
+<div class="code-wrap"><pre><code>transfer(sender, recipient, amount, gas):
+    fee  = gas × base_fee
+    cost = amount + fee
+    require nonce(sender) = expected
+    require balance(sender) ≥ cost
+    sender    ← sender − cost
+    recipient ← recipient + amount
+    escrow    ← escrow + fee
+    base_fee  ← clamp(base_fee ± base_fee/8, 1, 1000)
+</code></pre></div>
+<p><code>escrow</code> is value that exists but is not spendable. It stays inside <code>released</code>, so the
+supply identity <code>sum(balances) + escrow = released</code> holds at every step.</p>
+<hr />
+<h2 id="5-identity-and-substrate-migration">5. Identity and substrate migration</h2>
+<p>Identity is the digest of the rule set:</p>
+<div class="code-wrap"><pre><code>protocol_id = sha256(&quot;protocol:&quot; || canonical(constant_block))
+genesis_id  = sha256(&quot;genesis:&quot;  || canonical(protocol_id, allocation, schedule))
+</code></pre></div>
+<p>A transition <code>a → b</code> is admissible iff <code>protocol_id</code> is unchanged, <code>state_root</code> is
+unchanged, every right survives, history replays byte-identically, and no new authority
+appears. The CSTP protocol (<code>specs/05-cstp.md</code>) runs eight stages and emits a continuity
+certificate. A failed migration leaves the source substrate running; there is no
+destructive cut-over.</p>
+<p>This is where the design earns its title. "Substrate-agnostic" is not a promise that the
+protocol will run on a quantum computer. It is the claim that the protocol's identity is
+insulated from the answer to that question, so that the answer can change without the
+network becoming a different network.</p>
+<hr />
+<h2 id="6-consensus">6. Consensus</h2>
+<p>Validators have weight 1. There is no stake, no delegation, and no balance input anywhere
+in the consensus path. Quorum is <code>floor(2M/3) + 1</code>, so for ten validators, seven.</p>
+<p>At most one certificate can exist per height: two would require two sets of seven, which
+intersect, which yields a provable equivocator. The proof is a <code>(height, rootA, rootB,
+sigA, sigB)</code> tuple anyone can check. Equivocation halts that validator's participation; it
+does not slash a balance, because balance penalties are forbidden by C-4.</p>
+<p>Liveness is not promised. A partition below quorum halts finality on both sides, which is
+always preferable to two final histories. The honest weakness of equal weight is Sybil
+resistance: it must come from an admission process, not from money, and a set of ten
+processes on one laptop is one validator in a costume. The independence index exists to
+measure exactly that.</p>
+<hr />
+<h2 id="7-proof-gated-evolution">7. Proof-gated evolution</h2>
+<div class="code-wrap"><pre><code>Accept(P) = Verify(Q) ∧ Preserve(H) ∧ Compatible(C)
+</code></pre></div>
+<p>A package declares its assumptions, its claims over all nine articles, its proof artefact
+with two independent verifier transcripts, its historical compatibility replay, and an
+authority statement. The gate evaluates six rules and returns a verdict with a stable rule
+id. There is no vote, no council, no founder key, and no emergency override.</p>
+<p>Three outcomes:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Treatment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contradicts an article</td>
+<td>deterministic refusal</td>
+</tr>
+<tr>
+<td>Proves preservation</td>
+<td>admissible under declared transition rules</td>
+</tr>
+<tr>
+<td>Cannot be proven</td>
+<td>may not enter the kernel; may live outside it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third row is the one that makes the design honest. Most real changes are undecidable
+in practice. A gate that pretends otherwise either blocks everything or rubber-stamps.
+This one keeps unproven changes outside the constitutional core, where they can still be
+useful and cannot quietly rewrite the rules.</p>
+<p><strong>Known hole, stated plainly:</strong> the gate is only as good as the formal statement of the
+articles and the independence of the verifiers. If one organisation owns both the
+specification and the checkers, it owns the protocol in fact while claiming otherwise.
+That is why verifier independence is normative, not advisory.</p>
+<hr />
+<h2 id="8-time">8. Time</h2>
+<p>Three clocks, never confused:</p>
+<div class="code-wrap"><pre><code>logical   : 1 + max(parent.logical_time)        ordering, conflict resolution
+physical  : median of ≥ quorum timestamps        epoch gates, drift ≤ 120 s
+release   : index into the frozen schedule       tranche release
+</code></pre></div>
+<p>Activity is not a clock. A million transactions in a minute do not advance a year. A quiet
+month does not delay one. If physical time cannot be established, issuance halts: a missed
+tranche is a delay, while a tranche released on a guess is a permanent accounting error,
+and burning is forbidden so it cannot be corrected later.</p>
+<hr />
+<h2 id="9-security">9. Security</h2>
+<p>The claim is narrow and testable: no single compromised component is sufficient to rewrite
+the rules, break the supply identity, or force two conflicting finals.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Threat</th>
+<th>Defence</th>
+<th>Residual risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Economic capture</td>
+<td>no stake weight, no governance opcode</td>
+<td>markets still concentrate</td>
+</tr>
+<tr>
+<td>Software compromise</td>
+<td>formal verification, independent implementations</td>
+<td>shared dependencies</td>
+</tr>
+<tr>
+<td>Quantum adversary</td>
+<td>algorithm tags, pluggable signatures, CSTP</td>
+<td>v1.0 ships no PQ signature</td>
+</tr>
+<tr>
+<td>Data corruption</td>
+<td>Merkle roots, checksums, replicas</td>
+<td>corruption below the checksum layer</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>halt rather than fork</td>
+<td>liveness</td>
+</tr>
+<tr>
+<td>Physical destruction</td>
+<td>erasure coding, geographic independence</td>
+<td>regional catastrophe</td>
+</tr>
+<tr>
+<td>Superintelligent adversary</td>
+<td>capability-limited interfaces, proof gate</td>
+<td>root on enough machines still wins</td>
+</tr>
+</tbody>
+</table></div>
+<p>Post-quantum readiness is designed in as an adapter slot (<code>ML-KEM-768</code>, <code>ML-DSA-65</code>,
+<code>SLH-DSA</code>) and honestly not implemented in v1.0. The shipped key scheme is an HMAC
+demonstrator, labelled as such in the artefact and in every guide, because a demo that
+pretends to be production crypto is how people lose money.</p>
+<hr />
+<h2 id="10-economics">10. Economics</h2>
+<p>One asset, three accounting concepts: <strong>Causal Unit</strong> (the only money), <strong>Causal Gas</strong> (a
+metered work unit), <strong>Resource Credit</strong> (a receipt for supplied resources).</p>
+<div class="code-wrap"><pre><code>MAX_SUPPLY = 10 000 000 CU = 10^15 atoms
+released + locked = MAX_SUPPLY           at every state
+schedule   : years 0, 4, 8, 16, 32, 64, 128 → 1M, 2M, 2M, 1.5M, 1.5M, 1M, 1M CU
+genesis    : infrastructure 300k · liquidity 250k · continuity 250k · contributors 200k
+fees       : redistribution, never burn; sum(balances) + escrow invariant
+</code></pre></div>
+<p>Fees route to resource providers; with no providers in v1.0 they accumulate in escrow,
+still inside <code>released</code>. Nothing is destroyed. The continuity fund is a bounded
+maintenance budget with pre-committed disbursement rules, not a treasury.</p>
+<p>Fixed supply plus no burn means the effective supply is a constant, not a function of
+usage. That rules out deflationary fee markets by design. It is a choice, stated as one:
+the alternative is legitimate and belongs to a different protocol with a different
+<code>protocol_id</code>.</p>
+<hr />
+<h2 id="11-rights-privacy-access">11. Rights, privacy, access</h2>
+<p>Rights are a layer of their own, monotone under transition: ownership, data ownership,
+access, delegation, responsibility transfer, continuity, proof-of-ownership. Losing a
+device must not transfer an asset; recovery is multi-path and non-custodial, with each
+path's failure mode published.</p>
+<p>Privacy is limited and described as limited. The chain is public because independent
+verification is constitutional. Personal data is never required to verify state. Payload
+confidentiality belongs to the application layer, and permanent publication is a property
+of the log, not a bug to be patched later.</p>
+<p>Access has five levels, and the Basic level must work on a cheap phone over a slow link.
+Usability is treated as a security property: hidden fees, truncated addresses, and
+premature "confirmed" labels are attacks, not inconveniences.</p>
+<hr />
+<h2 id="12-independence-and-survival-benchmarks">12. Independence and survival benchmarks</h2>
+<div class="code-wrap"><pre><code>D(N) = exp( Σ_d w_d · ln max(x_d, ε) ),   x_d = 1 − HHI_d
+weights: R .25 · S .30 · C .15 · G .20 · I .10
+</code></pre></div>
+<p>A geometric mean, so a collapsed dimension collapses the index. The CLI refuses to print
+<code>D</code> without its raw inputs, because a number without inputs is marketing.</p>
+<p>Eight benchmarks:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Test</th>
+<th>Pass condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Node extinction</td>
+<td>recoverable while ≥ k shards survive</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Network partition</td>
+<td>no split finalises twice</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Cryptographic failure</td>
+<td>semantics survive a hash swap</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Economic concentration</td>
+<td>zero authority operations at 90% holding</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Substrate migration</td>
+<td>same root, same rights, no new authority</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Adversarial intelligence</td>
+<td>every out-of-role action refused</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Recovery from history</td>
+<td>all roots reproduced from the log</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Long-term compatibility</td>
+<td>old logs replay; unknown kinds refused</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every report carries its attack model, assumptions, results, evidence, limits, failures,
+and fixes. A result without limits is a specification violation.</p>
+<hr />
+<h2 id="13-roadmap">13. Roadmap</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Deliverable</th>
+<th>Gate to next phase</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Mathematical specification</td>
+<td>nine articles as predicates; kernel defined</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Formal verification</td>
+<td>proofs for state transition safety; conformance corpus</td>
+</tr>
+<tr>
+<td>2</td>
+<td>First implementation</td>
+<td>deterministic node, consensus, causal log</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Replication &amp; recovery</td>
+<td>T1, T7 pass on real hardware</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Economic protocol</td>
+<td>supply, schedule, fees, distribution tests</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Security &amp; audit</td>
+<td>external review; T3, T6 extended</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Public mainnet</td>
+<td>independence ≥ 0.60 published; incident process</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Cross-substrate research</td>
+<td>CSTP demonstrated on a second medium</td>
+</tr>
+</tbody>
+</table></div>
+<p>Phase 0 and part of Phase 1 are what this repository contains. Everything else is
+explicitly not done. A roadmap that claims phases are complete when they are not is worse
+than no roadmap.</p>
+<hr />
+<h2 id="14-what-this-does-not-claim">14. What this does not claim</h2>
+<ul>
+<li>The network is not immortal and cannot make destruction impossible.</li>
+<li>Not every physical system can host it; substrates that cannot hold the state cannot run the rules.</li>
+<li>A proof does not make a change safe; it makes it provable relative to a statement.</li>
+<li>Holding 90% of the supply still buys market power, just not rule power.</li>
+<li>No price prediction, no guaranteed appreciation, no "trustless" marketing.</li>
+<li>v1.0 has no live network, no audit, no post-quantum signatures, no P2P transport, no
+  wallet GUI, and no mainnet deployment.</li>
+<li>The benchmark suite is a model-level simulation, not a geographically distributed
+  experiment.</li>
+</ul>
+<p>These are stated in the same document as the design because a document that only lists
+strengths is not a specification; it is a pitch.</p>
+<hr />
+<h2 id="15-repository-map">15. Repository map</h2>
+<div class="code-wrap"><pre><code>CONSTITUTION.md              the nine articles, with predicates and tests
+specs/00-constants.md        every normative number
+specs/01-kernel.md           state, events, transitions, verification
+specs/02-identity.md         protocol_id, genesis_id, continuity certificates
+specs/03-consensus.md        equal weight, quorum, three operating modes
+specs/04-proof-gated-evolution.md   the gate and its six rules
+specs/05-cstp.md             substrate transition protocol
+specs/06-security.md         threat model and cryptographic agility
+specs/07-economics.md        supply, schedule, fees, distribution
+specs/08-time.md             three clocks and halt-on-uncertainty
+specs/09-rights.md           rights, privacy, recovery
+specs/10-access.md           five access levels
+specs/11-survival-benchmark.md      the eight tests
+specs/12-independence-index.md      D(N), weights, limits
+specs/13-cli-reference.md    command contract and exit codes
+reference/causal/            deterministic Python kernel + CLI
+reference/tests/             34 conformance tests
+site/                        static website, no external requests
+docs/guides/                 user, operator, developer, glossary, FAQ
+</code></pre></div>
+<p>Read order for a cryptographer: <code>SPECS 00 → 01 → 04 → 03 → 05</code>, then the tests.
+Read order for a newcomer: <code>README → site/index.html → docs/guides/GETTING-STARTED.md</code>.</p>
+<hr />
+<h2 id="16-closing">16. Closing</h2>
+<p>The difference this paper cares about is small and load-bearing:</p>
+<blockquote>
+<p>From "a network that cannot be destroyed"
+to "a network whose identity does not depend on any particular execution environment,
+and which can prove that its transitions preserved its own rules".</p>
+</blockquote>
+<p>The first is a claim nobody can verify. The second is an engineering programme that can
+start today, fail visibly, and improve. Everything in this repository is written to be on
+the correct side of that difference.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/whitepaper/CAUSAL-NETWORK-WHITEPAPER-v1.0.md">whitepaper/CAUSAL-NETWORK-WHITEPAPER-v1.0.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="next" href="constitution.html"><span>Next</span>Constitution</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../index.html">Overview</a></li>
+        <li><a href="../architecture.html">Architecture</a></li>
+        <li><a href="../economics.html">Economics</a></li>
+        <li><a href="../roadmap.html">Roadmap</a></li>
+        <li><a href="../participate.html">Participate</a></li>
+        <li><a href="../faq.html">FAQ</a></li>
+        <li><a href="../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

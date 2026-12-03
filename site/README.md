@@ -1,14 +1,47 @@
-# Causal Network site
+# Site
 
-This directory is the static site for Causal Network v1.0.0: six HTML pages and one shared
-stylesheet. Preview it with `python3 -m http.server 8000` run from `site/`, then open
-`http://localhost:8000/` (or open `index.html` directly in a browser); the site itself needs no build
-step and no server-side code. Run the server from the repository root instead
-(`python3 -m http.server 8000` then open `/site/`) if you also want the `../CONSTITUTION.md`,
-`../specs/` and `../whitepaper/` links to resolve, because a server rooted at `site/` cannot serve
-files above it.
+Static, dependency-free documentation site for Causal Network. No CDN, no web fonts, no
+analytics, no JavaScript framework; the only script is a ~2 KB offline search.
 
-**No external resources, ever.** Every page must work with the network switched off: no CDN, no web
-fonts, no analytics, no remote images, no iframes, no fetches, and no third-party scripts. All
-visuals are inline SVG or CSS, and typography uses system font stacks only. Any change that adds a
-remote request is a bug in this directory, however convenient it looks.
+## Structure
+
+```
+site/
+  index.html, architecture.html, economics.html,
+  roadmap.html, participate.html, faq.html   hand-written overview pages
+  docs/                                      generated library (26 documents)
+    whitepaper.html  constitution.html
+    specs/          S-00 … S-13
+    guides/         getting started, user, operator, developer, glossary, faq
+    security.html  contributing.html  code-of-conduct.html  changelog.html
+    index.html     search.html  search-index.json
+  assets/          style.css, docs.css, search.js
+  sitemap.xml, robots.txt, 404.html
+```
+
+## Rebuild
+
+The library under `docs/` is generated from the repository Markdown, so it cannot drift
+from the specifications:
+
+```bash
+pip install -r tools/requirements-site.txt
+python3 tools/build_site.py            # regenerate site/docs/
+python3 tools/build_site.py --base-url https://example.org/
+```
+
+CI rebuilds and fails if `site/` differs from what the Markdown produces.
+
+## Preview
+
+```bash
+python3 -m http.server 8000 --directory site
+```
+
+Then open <http://localhost:8000/>. Opening `index.html` directly also works, except the
+search page, which needs HTTP to fetch its index.
+
+## Deploy
+
+`.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push to `main`:
+https://pawloblock-byte.github.io/causal-network/

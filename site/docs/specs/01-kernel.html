@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-01 — The causal kernel — Causal Network</title>
+<meta name="description" content="S-01 — The causal kernel">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="01-kernel.html" aria-current="page">S-01 — The causal kernel</a></li>
+  <li><a href="02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="06-security.html">S-06 — Security model</a></li>
+  <li><a href="07-economics.html">S-07 — Economics</a></li>
+  <li><a href="08-time.html">S-08 — Causal time</a></li>
+  <li><a href="09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="10-access.html">S-10 — Universal access</a></li>
+  <li><a href="11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="../guides/getting-started.html">Getting started</a></li>
+  <li><a href="../guides/user-guide.html">User guide</a></li>
+  <li><a href="../guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="../guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="../guides/glossary.html">Glossary</a></li>
+  <li><a href="../guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#specification">Specification</a> / <span>S-01 — The causal kernel</span></nav>
+    <article class="docs-article">
+      <h1>S-01 — The causal kernel</h1>
+<h1 id="s-01-the-causal-kernel-normative">S-01 — The Causal Kernel (Normative)</h1>
+<p>Status: Normative. Implements CONSTITUTION C-1, C-2, C-8. Reference code:
+<code>reference/causal/kernel.py</code>, <code>reference/causal/invariants.py</code>.</p>
+<hr />
+<h2 id="1-definition">1. Definition</h2>
+<p>The kernel is a total function over states and events:</p>
+<div class="code-wrap"><pre><code>K = (S, R, T, I, V)
+</code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+<th>Where it lives</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>S</code></td>
+<td>set of reachable states</td>
+<td><code>State</code></td>
+</tr>
+<tr>
+<td><code>R</code></td>
+<td>causal relation over events</td>
+<td><code>Event.parents</code></td>
+</tr>
+<tr>
+<td><code>T</code></td>
+<td>transition rules</td>
+<td><code>apply(state, event)</code></td>
+</tr>
+<tr>
+<td><code>I</code></td>
+<td>invariants that must hold in every state</td>
+<td><code>invariants.check_all</code></td>
+</tr>
+<tr>
+<td><code>V</code></td>
+<td>verification procedure</td>
+<td><code>verify</code> = fold + <code>check_all</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>apply : S × E → S ∪ {⊥}</code>. The bottom element <code>⊥</code> is represented as a raised
+<code>KernelError</code> carrying a rule id. A refused transition leaves the state byte-identical:
+refusal is not a partial write.</p>
+<h2 id="2-purity-contract">2. Purity contract</h2>
+<p>The kernel MUST NOT:</p>
+<ul>
+<li>read the wall clock, monotonic clock, or any timer;</li>
+<li>open files, sockets, devices, or environment variables;</li>
+<li>use randomness or process/host identity;</li>
+<li>depend on dictionary insertion order, locale, or floating point.</li>
+</ul>
+<p>The kernel MAY use integers, strings, and ordered byte comparisons. Every hash is
+defined over canonical JSON with sorted keys (S-00 §7).</p>
+<p><strong>Enforcement:</strong> <code>test_kernel_is_pure</code> greps the module for banned imports and calls.
+This is a weak but cheap structural check; the strong check is <code>test_deterministic_replay</code>,
+which replays the same log in two fresh processes and compares state roots.</p>
+<h2 id="3-state">3. State</h2>
+<p>A state <code>s</code> is the tuple:</p>
+<div class="code-wrap"><pre><code>s = (accounts, nonces, released, locked, escrow, epoch, base_fee,
+     genesis_time, last_attested, substrate, protocol_id, rights,
+     changes, network_manifest, events)
+</code></pre></div>
+<p><code>escrow</code> holds fees that have not yet been routed to a resource provider. It is
+value that exists but is not spendable by a user, and it stays inside <code>released</code>.</p>
+<h3 id="31-state-root">3.1 State root</h3>
+<div class="code-wrap"><pre><code>leaves      = [ &quot;addr:balance:nonce&quot; for addr in sorted(accounts) ]
+accounts_m  = merkle_root(leaves)                # odd node promoted unchanged
+state_root  = sha256(&quot;state:&quot; || canonical({
+                  accounts_merkle, released, locked, escrow,
+                  epoch, base_fee, rights, protocol_id }))
+</code></pre></div>
+<p>The substrate name is <strong>not</strong> part of the state root. This is deliberate: if it were,
+a substrate migration could never preserve identity (C-1) — the very thing S-05 has to
+prove. Substrate is metadata, and it is bound elsewhere (migration certificate).</p>
+<h2 id="4-events">4. Events</h2>
+<p>An event is <code>(height, kind, payload, parents, logical_time)</code>; its digest is
+<code>sha256("event:" || canonical(body))</code>. <code>height</code> is the index in the log.
+<code>parents</code> is a non-empty set of earlier event digests, with <code>"genesis"</code> as the
+sentinel parent of height 0. <code>logical_time</code> is <code>1 + max(parents' logical_time)</code>.</p>
+<p><code>R</code> is the transitive closure of <code>parents</code>. Two events are concurrent iff neither
+reaches the other. Concurrency is a first-class notion: without it, a network with
+no shared clock cannot distinguish "later" from "unrelated".</p>
+<h3 id="41-the-four-event-kinds-of-v10">4.1 The four event kinds of v1.0</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Payload</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>transfer</code></td>
+<td>sender, recipient, amount, gas, nonce</td>
+<td>moves value, pays fee, bumps base fee</td>
+</tr>
+<tr>
+<td><code>epoch</code></td>
+<td>attested_unix, attestations[], validators</td>
+<td>releases schedule tranche</td>
+</tr>
+<tr>
+<td><code>change</code></td>
+<td>change_id, claims, proof, authority, kind</td>
+<td>records an admitted proof-gated change</td>
+</tr>
+<tr>
+<td><code>migration</code></td>
+<td>to_substrate, target_root, certificate_id</td>
+<td>records a completed CSTP transition</td>
+</tr>
+</tbody>
+</table></div>
+<p>Unknown kinds MUST be refused with <code>E-unknown-kind</code>. A node that skips an unknown
+event silently forks itself; that is why skipping is forbidden rather than discouraged.</p>
+<h3 id="42-transfer-arithmetic">4.2 Transfer arithmetic</h3>
+<div class="code-wrap"><pre><code>fee        = gas × base_fee
+cost       = amount + fee
+require    nonce(sender) == expected
+require    balance(sender) &gt;= cost
+sender    -= cost
+recipient += amount
+escrow    += fee
+</code></pre></div>
+<p><code>fee</code> is never subtracted from total value. <code>base_fee</code> moves by at most <code>1/8</code> per event,
+towards the target of 20 000 gas, clamped to <code>[1, 1000]</code> atoms per gas (S-07 §3).</p>
+<h3 id="43-epoch-arithmetic">4.3 Epoch arithmetic</h3>
+<div class="code-wrap"><pre><code>idx       = epoch + 1
+require   idx &lt; 7
+require   validators &gt;= 4
+require   |attestations| &gt; 2·validators/3
+median    = median(attestations)
+require   |attested_unix − median| &lt;= 120 s
+require   attested_unix &gt;= genesis_time + year(idx)·31 556 952
+delta     = cap(idx) − released
+require   delta &gt; 0
+released  = cap(idx);  locked -= delta;  epoch = idx
+continuity_account += delta
+</code></pre></div>
+<p>Issuance is all-or-nothing (S-08 §5). A failed <code>epoch</code> event changes nothing.</p>
+<h2 id="5-verification">5. Verification</h2>
+<div class="code-wrap"><pre><code>verify(chain):
+    s0  = genesis_from_constants()
+    for e in chain.events:
+        s  = apply(s, e)                 # refusal ⇒ invalid
+        check e.height == index
+        check e digest recomputes
+        check e.parents ⊆ prior digests ∪ {&quot;genesis&quot;}
+    check all nine invariants on s
+    recompute roots and compare to stored roots
+</code></pre></div>
+<p>The verifier needs no network, no peer, no API key and no trusted operator.
+It is the whole of C-8: verification is a pure function of public bytes.</p>
+<h2 id="6-limits">6. Limits</h2>
+<ul>
+<li>The kernel proves transition correctness, not liveness. A perfectly valid chain can
+  stop growing.</li>
+<li>The kernel cannot prove that the <em>specification</em> is the right one; it can only prove
+  that an implementation matches it.</li>
+<li><code>apply</code> validates structure, not signatures in v1.0 (see S-06 §4 on the demonstration
+  algorithm). Signature binding is a Phase-1 requirement and is named as a gap, not
+  hidden as a feature.</li>
+<li>Gas is metered by declared <code>gas</code> per event in v1.0, not measured by an interpreter.
+  A production VM must measure, and the economic layer is written so that only the
+  measurement source changes.</li>
+</ul>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/specs/01-kernel.md">specs/01-kernel.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="00-constants.html"><span>Previous</span>S-00 — Canonical constants</a>
+<a class="next" href="02-identity.html"><span>Next</span>S-02 — Causal identity</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operator guide — Causal Network</title>
+<meta name="description" content="Operator guide">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="../specs/00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="../specs/01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="../specs/02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="../specs/03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="../specs/04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="../specs/05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="../specs/06-security.html">S-06 — Security model</a></li>
+  <li><a href="../specs/07-economics.html">S-07 — Economics</a></li>
+  <li><a href="../specs/08-time.html">S-08 — Causal time</a></li>
+  <li><a href="../specs/09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="../specs/10-access.html">S-10 — Universal access</a></li>
+  <li><a href="../specs/11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="../specs/12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="../specs/13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="getting-started.html">Getting started</a></li>
+  <li><a href="user-guide.html">User guide</a></li>
+  <li><a href="operator-guide.html" aria-current="page">Operator guide</a></li>
+  <li><a href="developer-guide.html">Developer guide</a></li>
+  <li><a href="glossary.html">Glossary</a></li>
+  <li><a href="faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#guides">Guides</a> / <span>Operator guide</span></nav>
+    <article class="docs-article">
+      <h1>Operator guide</h1>
+<h1 id="operator-guide">Operator Guide</h1>
+<p>You are about to operate a node of Causal Network v1.0. Before
+anything else, read §1. It may describe something smaller than
+what you expected, and that is the point.</p>
+<h2 id="1-what-running-a-validator-means-in-v10">1. What "running a validator" means in v1.0</h2>
+<p>v1.0 ships a <strong>deterministic simulator with quorum certificates</strong>,
+not a production consensus network (S-13 §4). Concretely:</p>
+<ul>
+<li>There is no daemon to start, no port to open, no peer to dial
+  and no gossip layer. The CLI contract in S-13 §1 contains no
+  command that launches a long-running node, and this guide will
+  not invent one.</li>
+<li>A validator, in this build, is a <strong>member of a validator set
+  you configure</strong>, whose votes you feed to the simulator through
+  <code>causal epoch</code> and whose behaviour you exercise through
+  <code>causal bench</code>.</li>
+<li>Every validator has weight 1. Weight is a constitutional
+  constant, not a setting you can tune (S-00 §4, C-3).</li>
+</ul>
+<p>So operating means: configuring a set, proving you can reach
+quorum honestly, proving you halt when you cannot, and publishing
+the evidence. It does not mean earning fees from strangers.</p>
+<p>What you are operating is a rehearsal of the rules. Treat any
+uptime number you measure as a property of your machine, not of
+a network.</p>
+<h2 id="2-quorum-two-thirds-plus-one-equal-weight">2. Quorum: two thirds plus one, equal weight</h2>
+<p><code>QUORUM</code> is 2/3 + 1 of the validator set, and <code>VALIDATOR_WEIGHT</code>
+is 1 for every member (S-00 §4). The CLI condition is <code>K &gt; 2M/3</code>
+(S-13 §3.5). Minimal conforming values:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Validators M</th>
+<th>2M/3</th>
+<th>Minimum K</th>
+<th>Tolerated absent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>2.67</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3.33</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>4.00</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>4.67</td>
+<td>5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>8</td>
+<td>5.33</td>
+<td>6</td>
+<td>2</td>
+</tr>
+<tr>
+<td>9</td>
+<td>6.00</td>
+<td>7</td>
+<td>2</td>
+</tr>
+<tr>
+<td>10</td>
+<td>6.67</td>
+<td>7</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>MIN_VALIDATORS</code> is 4: below four members, finality halts rather
+than proceeding with a set too small to be interesting (S-00 §4).</p>
+<p>Equal weight has one consequence you must internalise: <strong>one
+operator running ten nodes is ten validators</strong>, and can carry a
+quorum alone. Weight cannot be bought, so the only defence is
+that those ten nodes must not be independent in the index sense —
+which is why §6 exists and why a ten-replica single-operator
+network must score no better than one replica
+(<code>test_independence_detects_collusion</code>, C-7).</p>
+<p>One quorum certificate per height is the finality rule. Two
+conflicting certificates at the same height are not a race to be
+resolved by seniority; they are a <strong>provable fault</strong> (S-00 §4).
+Preserve both, publish both, and do not delete the evidence.</p>
+<h2 id="3-your-time-attestation-duty">3. Your time attestation duty</h2>
+<p>Issuance is gated on time, and time is gated on you. The
+mechanism (S-00 §5, S-08):</p>
+<ul>
+<li>Physical time is the <strong>median of at least a quorum of attested
+  substrate timestamps</strong>.</li>
+<li><code>MAX_DRIFT</code> is 120 s: an attestation outside that band around
+  the median is not usable.</li>
+<li><code>TS_WINDOW</code> is 900 s, the median-time rule for event
+  timestamps.</li>
+<li><code>ISSUANCE_HALT_ON_NO_TIME</code> is true. No quorum, no issuance.</li>
+</ul>
+<p>The command surface is:</p>
+<div class="code-wrap"><pre><code>$ causal epoch --chain chain.json \
+    --attested-unix 1790000000 \
+    --attestations 3 --validators 4
+</code></pre></div>
+<p>Three duties follow.</p>
+<ol>
+<li><strong>Attest honestly.</strong> Timestamps come from your substrate, not
+   from your optimism. A coordinated lie about time moves
+   issuance; that is the single most valuable thing an operator
+   can steal, which is why it needs a quorum.</li>
+<li><strong>Halt rather than estimate.</strong> If you cannot assemble <code>K &gt;
+   2M/3</code> attestations inside the drift band, the correct action
+   is to accept exit 3 with <code>refused: S08-time-uncertain</code>
+   (S-13 §3.5). There is no "close enough" path, and faking an
+   attestation to unblock a release is the one failure mode this
+   design treats as unforgivable.</li>
+<li><strong>Report the halt.</strong> A halt is a fact about the world, not a
+   configuration error to hide. Log the timestamp you had, the
+   attestations you held, and the median you computed.</li>
+</ol>
+<p>Issuance is all-or-nothing per epoch: either the cap is reached
+and the whole increment is released, or nothing is released and
+the epoch stays where it was. Partial issuance does not exist.</p>
+<h2 id="4-the-three-network-modes">4. The three network modes</h2>
+<p>v1.0 has no transport, so these modes describe how you <em>model</em>
+the network in the simulator and what you must do if a real
+deployment ever resembles them. The obligations are already
+normative.</p>
+<h3 id="41-normal">4.1 Normal</h3>
+<p>Quorum reachable, attestations inside the drift band.</p>
+<ul>
+<li>Finalise one certificate per height.</li>
+<li>Advance the epoch only when the schedule's next cap is reached
+  and <code>K &gt; 2M/3</code> attestations agree.</li>
+<li>Publish <code>causal verify --json</code> output as your evidence, not a
+  screenshot of <code>state</code>.</li>
+</ul>
+<h3 id="42-partition">4.2 Partition</h3>
+<p>Two or more groups, neither holding a quorum.</p>
+<ul>
+<li><strong>May</strong> order and finalise non-issuance operations locally.</li>
+<li><strong>Must not</strong> claim global finality (S-00 §5, S-03 §5).</li>
+<li><strong>Must not</strong> advance the epoch. Issuance stops for everyone,
+  including the larger side, until the partition heals and a
+  quorum attests time again.</li>
+<li><strong>Must</strong> treat two certificates at one height as a fault to be
+  proven, not a preference to be settled (S-00 §4).</li>
+</ul>
+<p>The asymmetry is deliberate: liveness is negotiable, the supply
+record is not.</p>
+<h3 id="43-total-outage">4.3 Total outage</h3>
+<p>No quorum at all, or no machine.</p>
+<ul>
+<li>No finality, no issuance, no new authority. State is frozen at
+  the last valid root.</li>
+<li><strong>Must</strong> resume by replaying the append-only log from genesis,
+  which reproduces every historical state root (C-9a).</li>
+<li><strong>Must not</strong> rewrite, prune or "repair" history to make the
+  restart cheaper.</li>
+<li><strong>Must not</strong> invoke an emergency override. There is none, and
+  a situation that seems to need one is a design defect to be
+  documented (C-10).</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Finality</th>
+<th>Issuance</th>
+<th>Correct posture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Normal</td>
+<td>Yes, one cert per height</td>
+<td>Yes, if cap reached and K suffice</td>
+<td>Attest, finalise, publish</td>
+</tr>
+<tr>
+<td>Partition</td>
+<td>Local ordering only, no global claim</td>
+<td>No</td>
+<td>Halt issuance, preserve evidence</td>
+</tr>
+<tr>
+<td>Total outage</td>
+<td>None</td>
+<td>No</td>
+<td>Replay from genesis, change nothing</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-independence-the-checklist">5. Independence: the checklist</h2>
+<p>C-7 says a ten-replica single-datacenter network is not
+distributed. The measured form is the Causal Independence Index
+<code>D(N)</code> (S-12), and claims about resilience are forbidden unless
+<code>D(N)</code> is published <strong>with its raw inputs</strong> (S-00 §6). Printing a
+number without inputs is a specification violation (S-13 §3.10).</p>
+<p>Describe your network as a config:</p>
+<div class="code-wrap"><pre><code class="language-json">{&quot;operators&quot;: [
+  {&quot;id&quot;: &quot;op-1&quot;, &quot;domain&quot;: &quot;eu-west&quot;,
+   &quot;energy&quot;: &quot;grid-a&quot;, &quot;software&quot;: &quot;impl-a&quot;,
+   &quot;storage&quot;: &quot;ssd&quot;},
+  {&quot;id&quot;: &quot;op-2&quot;, &quot;domain&quot;: &quot;us-east&quot;,
+   &quot;energy&quot;: &quot;grid-b&quot;, &quot;software&quot;: &quot;impl-b&quot;,
+   &quot;storage&quot;: &quot;hdd&quot;}
+]}
+</code></pre></div>
+<p>Then:</p>
+<div class="code-wrap"><pre><code>$ causal independence --config network.json --json
+</code></pre></div>
+<p>Output contains <code>D</code> in <code>[0,1]</code>, five sub-indices labelled
+<code>R, S, C, G, I</code>, the weights used, and the raw Herfindahl inputs
+so a reviewer can redo the arithmetic by hand (S-13 §3.10).</p>
+<p>Checklist before you claim anything:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Requirement</th>
+<th>How to fail it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Domains</td>
+<td>At least 3 distinct (MIN_DOMAINS)</td>
+<td>Three racks in one building</td>
+</tr>
+<tr>
+<td>Operators</td>
+<td>At least 4 distinct (MIN_OPERATORS)</td>
+<td>Four nodes, one person, one shell</td>
+</tr>
+<tr>
+<td>Implementations</td>
+<td>At least 2 distinct (MIN_IMPLEMENTATIONS)</td>
+<td>Every node runs the same binary</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td>Distinct supply paths</td>
+<td>One grid, one generator, one breaker</td>
+</tr>
+<tr>
+<td>Storage</td>
+<td>Distinct media and failure domains</td>
+<td>One NAS, one snapshot policy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Then two rules for reporting:</p>
+<ol>
+<li>Publish <code>D</code> with the config that produced it. <code>D ≥ 0.60</code>
+   (D_FLOOR) is the floor for any "production-ready" phrasing
+   (S-00 §6); below it, describe the network without adjectives.</li>
+<li>Recompute after every topology change. Independence is a
+   property of the current graph, not of the day you measured it.</li>
+</ol>
+<h2 id="6-monitoring-the-eight-survival-benchmarks">6. Monitoring the eight survival benchmarks</h2>
+<p>The eight Causal Survival Benchmarks are defined in S-11 and run
+with:</p>
+<div class="code-wrap"><pre><code>$ causal bench --out reports/ --json
+</code></pre></div>
+<p>The run writes one JSON report and one Markdown report per test,
+plus <code>index.json</code> (S-13 §3.11). Read <code>index.json</code> first; the eight
+entries name the tests and point at their reports. Do not
+paraphrase benchmark names in your own dashboards — copy them, so
+that a report and a spec can be compared line by line.</p>
+<p>Every per-test report contains the same seven fields. Use them as
+your monitoring checklist:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What you check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Attack model</td>
+<td>Is this the threat you think you are exposed to?</td>
+</tr>
+<tr>
+<td>Assumptions</td>
+<td>Would any assumption fail in your deployment?</td>
+</tr>
+<tr>
+<td>Measured results</td>
+<td>Numbers, not adjectives</td>
+</tr>
+<tr>
+<td>Evidence artefacts</td>
+<td>Files you can hand to a reviewer</td>
+</tr>
+<tr>
+<td>Limits</td>
+<td>What the test cannot show</td>
+</tr>
+<tr>
+<td>Failure points found</td>
+<td>Named, not summarised away</td>
+</tr>
+<tr>
+<td>Proposed fixes</td>
+<td>Owned by someone</td>
+</tr>
+</tbody>
+</table></div>
+<p>A monitoring routine that survives contact with reality:</p>
+<ol>
+<li>Run <code>bench</code> on a fixed cadence and keep every report.</li>
+<li>Diff <code>index.json</code> between runs. A metric that moves without a
+   code change is either noise or news; find out which.</li>
+<li>Re-run any test whose assumptions changed — new kernel, new
+   storage, new host.</li>
+<li>Publish failures with the same prominence as passes. A
+   benchmark suite that only ever reports success is a marketing
+   artefact.</li>
+<li>Never edit a report after the fact. Append a new run.</li>
+</ol>
+<h2 id="7-what-you-are-not-running">7. What you are NOT running</h2>
+<p>Be precise about this when you talk to anyone about your node.</p>
+<ul>
+<li><strong>Not a P2P network.</strong> No transport, no gossip, no peer
+  discovery (S-13 §4).</li>
+<li><strong>Not production consensus.</strong> A deterministic simulator with
+  quorum certificates, not a live BFT deployment.</li>
+<li><strong>Not a database.</strong> No persistent store, no pruning policy, no
+  compaction; your chain is a file you copy.</li>
+<li><strong>Not an RPC service.</strong> No HTTP or JSON-RPC surface beyond the
+  CLI contract.</li>
+<li><strong>Not a wallet.</strong> No GUI, no address book, no balance display
+  beyond <code>causal state</code>.</li>
+<li><strong>Not mainnet.</strong> Nothing is deployed anywhere, and CU has no
+  price.</li>
+<li><strong>Not cryptographically production-grade.</strong> Keys are the
+  labelled HMAC-SHA256 demonstrator; production must bind a
+  post-quantum adapter, ML-DSA-65 or later (S-13 §3.3, S-06).</li>
+<li><strong>Not bonded.</strong> There is no stake to lose and no slashing rule
+  in the v1.0 contract. Misbehaviour is proven and published, not
+  punished by confiscation.</li>
+</ul>
+<p>Any sentence that implies otherwise — that the build is deployed,
+reviewed by an outside party, trading, or production-ready — is a
+claim you cannot support with this build, whatever your machine is
+doing.</p>
+<h2 id="8-reporting-an-incident">8. Reporting an incident</h2>
+<ol>
+<li>Capture <code>causal verify --chain FILE --json</code> before touching
+   anything. It is your only trustworthy snapshot.</li>
+<li>Preserve raw artefacts: chain file, attestations, timestamps,
+   <code>index.json</code>.</li>
+<li>State the mode from §4 that applied, and the exact refusal id
+   if one was printed.</li>
+<li>Publish the failure points the benchmarks named, including the
+   ones that flatter nobody.</li>
+<li>Do not propose a fix that requires an override (C-10). If the
+   honest answer is "this needs a constitutional change", write
+   the change package (S-04) and let the gate decide.</li>
+</ol>
+<p>Related reading: <a href="user-guide.html">USER-GUIDE.md</a> for fees and
+recovery, <a href="developer-guide.html">DEVELOPER-GUIDE.md</a> for the kernel
+and change packages, <a href="glossary.html">GLOSSARY.md</a> for vocabulary,
+<a href="../specs/00-constants.html">S-00 §4–§6</a> for the constants quoted
+above, and <a href="../specs/13-cli-reference.html">S-13</a> for the command
+surface.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/docs/guides/OPERATOR-GUIDE.md">docs/guides/OPERATOR-GUIDE.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="user-guide.html"><span>Previous</span>User guide</a>
+<a class="next" href="developer-guide.html"><span>Next</span>Developer guide</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

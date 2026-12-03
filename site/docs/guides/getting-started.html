@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started — Causal Network</title>
+<meta name="description" content="Getting started">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="../specs/00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="../specs/01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="../specs/02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="../specs/03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="../specs/04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="../specs/05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="../specs/06-security.html">S-06 — Security model</a></li>
+  <li><a href="../specs/07-economics.html">S-07 — Economics</a></li>
+  <li><a href="../specs/08-time.html">S-08 — Causal time</a></li>
+  <li><a href="../specs/09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="../specs/10-access.html">S-10 — Universal access</a></li>
+  <li><a href="../specs/11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="../specs/12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="../specs/13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="getting-started.html" aria-current="page">Getting started</a></li>
+  <li><a href="user-guide.html">User guide</a></li>
+  <li><a href="operator-guide.html">Operator guide</a></li>
+  <li><a href="developer-guide.html">Developer guide</a></li>
+  <li><a href="glossary.html">Glossary</a></li>
+  <li><a href="faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#guides">Guides</a> / <span>Getting started</span></nav>
+    <article class="docs-article">
+      <h1>Getting started</h1>
+<h1 id="getting-started">Getting Started</h1>
+<p>Fifteen minutes, from an empty directory to a verified chain you
+can read by hand. Every command below is part of the normative CLI
+contract (S-13 §1). Nothing here needs a network connection, an
+account, or a coin.</p>
+<h2 id="read-this-box-first">Read this box first</h2>
+<ul>
+<li>You are running a <strong>reference build</strong>. Every <code>causal</code> invocation
+  prints one line to stderr:
+  <code>reference build: not for production; see SECURITY.md</code>.
+  That line is expected on every run.</li>
+<li>Keys produced here are <strong>demonstration</strong> keys
+  (<code>"alg": "hmac-sha256-demo"</code>, S-13 §3.3). They are explicitly
+  insecure and must be replaced by a post-quantum adapter
+  (ML-DSA-65 or later, S-06) before any real value exists.</li>
+<li>Causal Units in this chain are integers in a file. They are not
+  listed on any venue, have no price, and cannot be sold.</li>
+<li>v1.0 has no networking, no database, no RPC, no wallet GUI and
+  no mainnet (S-13 §4). "Transfer" means appending an event to
+  your local chain file.</li>
+</ul>
+<p>Time budget: about 12 minutes of typing, 3 minutes of reading.</p>
+<h2 id="step-1-check-the-toolchain-1-min">Step 1 — Check the toolchain (1 min)</h2>
+<p>You need Python 3 with the <code>venv</code> module. Confirm both exist:</p>
+<div class="code-wrap"><pre><code>$ python3 --version
+$ python3 -m venv --help
+</code></pre></div>
+<p>If either fails, install Python 3 from your distribution before
+continuing. Do not install into a system interpreter; the next
+step isolates everything.</p>
+<h2 id="step-2-create-a-virtual-environment-2-min">Step 2 — Create a virtual environment (2 min)</h2>
+<div class="code-wrap"><pre><code>$ mkdir causal-work &amp;&amp; cd causal-work
+$ python3 -m venv .venv
+$ . .venv/bin/activate
+$ python3 -m pip install -e reference/
+</code></pre></div>
+<p>The <code>-e</code> install is editable: editing files under <code>reference/</code>
+changes the installed package immediately, which matters in
+<a href="developer-guide.html">DEVELOPER-GUIDE.md</a>. Your prompt should show
+<code>(.venv)</code>; if <code>causal</code> is not found later, you skipped the
+activation line.</p>
+<h2 id="step-3-confirm-the-install-1-min">Step 3 — Confirm the install (1 min)</h2>
+<div class="code-wrap"><pre><code>$ causal digest
+protocol_id  sha256:...
+genesis_id   sha256:...
+</code></pre></div>
+<p>This is the exact output shape of <code>digest</code> (S-13 §3.1): two
+labelled lines. The hashes are derived from the normative files
+via S-00 §7. If you edit <code>CONSTITUTION.md</code> or any file in
+<code>specs/</code>, <code>protocol_id</code> changes — that is deliberate, so a fork
+cannot pose as the same protocol. A trailing stderr line about
+the reference build is normal.</p>
+<h2 id="step-4-make-two-keys-1-min">Step 4 — Make two keys (1 min)</h2>
+<div class="code-wrap"><pre><code>$ causal keygen --out alice.key
+$ causal keygen --out bob.key
+</code></pre></div>
+<p>Each run writes a demonstration keypair and prints the address
+that goes with it. Copy both addresses; alice's address funds the
+next step and bob's is your <code>--to</code>.</p>
+<p>Two things to understand now:</p>
+<ol>
+<li>The key file <strong>is</strong> the secret. There is no passphrase flag in
+   the v1.0 contract, and no command that rotates or recovers a
+   key. Anyone holding the file can spend.</li>
+<li>The address format is implementation-defined (S-00 §8), so do
+   not hand-construct one. Copy what <code>keygen</code> prints.</li>
+</ol>
+<h2 id="step-5-create-the-genesis-chain-1-min">Step 5 — Create the genesis chain (1 min)</h2>
+<p>Fresh keys hold nothing: the supply starts in four genesis
+buckets (S-00 §2.2). For a local experiment, move a little from
+the contributors bucket to alice at genesis:</p>
+<div class="code-wrap"><pre><code>$ causal init --out chain.json --fund ADDR_FROM_ALICE=10
+$ echo $?
+0
+</code></pre></div>
+<p><code>--fund</code> is an explicitly experimental convenience for local
+chains (S-13 §3.2): it debits the contributors bucket and credits
+your address in the genesis state itself, so no privileged
+command exists afterwards. Drop the flag for a pristine chain.</p>
+<p><code>init</code> is deterministic (S-13 §3.2): the same arguments always
+produce a byte-identical genesis state, with no timestamps and no
+randomness. The file contains the seven-entry issuance schedule
+from S-00 §2.1, the four genesis buckets from S-00 §2.2,
+<code>released = 1 000 000 CU</code>, <code>locked = 9 000 000 CU</code>, and an empty
+event log (genesis itself is implicit, not an event).</p>
+<p>Treat <code>chain.json</code> as a document, not a database. Open it, look
+at it, keep a copy.</p>
+<h2 id="step-6-move-value-between-the-two-keys-2-min">Step 6 — Move value between the two keys (2 min)</h2>
+<div class="code-wrap"><pre><code>$ causal transfer --chain chain.json \
+    --from alice.key \
+    --to ADDR_FROM_BOB \
+    --amount 1.5 \
+    --gas 1000
+</code></pre></div>
+<p><code>--amount</code> is in CU; <code>--gas</code> is the metered work you are willing
+to pay for. The event debits <code>amount + fee</code>, credits <code>amount</code> and
+holds <code>fee</code> in escrow until a resource provider is paid
+(S-13 §3.4). At the base-fee floor of 1 atom per gas (S-00 §3),
+1000 gas costs 1000 atoms, which is 0.00001 CU. Fees are
+transfers: <code>sum(balances) + escrow</code> never changes.</p>
+<p>The command refuses with exit code 1 if the balance is short or
+if the resulting state would break an invariant. It does not
+partially apply. If you see exit 1, run <code>causal verify
+--chain chain.json</code> before retrying anything.</p>
+<h2 id="step-7-inspect-the-state-1-min">Step 7 — Inspect the state (1 min)</h2>
+<div class="code-wrap"><pre><code>$ causal state --chain chain.json
+</code></pre></div>
+<p>The human-readable form reports height, released, locked, the
+top accounts, escrow, the current epoch and the base fee
+(S-13 §3.6). Add <code>--json</code> for machine reading; the object schema
+of <code>state</code> is not fixed by the contract, so parse <code>verify</code> instead
+when you need a stable shape.</p>
+<p>Run it again ten minutes later. Nothing will have changed: there
+is no wall-clock dependence anywhere in the kernel (C-2).</p>
+<h2 id="step-8-verify-the-chain-2-min">Step 8 — Verify the chain (2 min)</h2>
+<div class="code-wrap"><pre><code>$ causal verify --chain chain.json --json
+</code></pre></div>
+<p><code>verify</code> replays every event from genesis through the kernel,
+recomputes <code>state_root</code> and evaluates the nine invariants
+(S-13 §3.7). The stable output object looks like this — the
+<code>invariants</code> array is truncated to one entry for width:</p>
+<div class="code-wrap"><pre><code class="language-json">{
+  &quot;valid&quot;: true,
+  &quot;protocol_id&quot;: &quot;sha256:...&quot;,
+  &quot;genesis_id&quot;: &quot;sha256:...&quot;,
+  &quot;height&quot;: 42,
+  &quot;state_root&quot;: &quot;sha256:...&quot;,
+  &quot;released_atoms&quot;: 100000000000000,
+  &quot;locked_atoms&quot;: 900000000000000,
+  &quot;invariants&quot;: [{&quot;id&quot;: &quot;I5&quot;, &quot;ok&quot;: true,
+    &quot;detail&quot;: &quot;released+locked == MAX_SUPPLY&quot;}],
+  &quot;warnings&quot;: [],
+  &quot;errors&quot;: []
+}
+</code></pre></div>
+<h2 id="step-9-read-that-object-field-by-field-2-min">Step 9 — Read that object field by field (2 min)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>valid</code></td>
+<td>True only when every invariant is <code>ok</code> and <code>errors</code> is empty. Warnings do not clear this flag.</td>
+</tr>
+<tr>
+<td><code>protocol_id</code></td>
+<td>Digest of the normative files (S-00 §7). Must equal the <code>digest</code> output.</td>
+</tr>
+<tr>
+<td><code>genesis_id</code></td>
+<td>That digest plus the genesis allocation and issuance schedule. Pins your chain to one genesis.</td>
+</tr>
+<tr>
+<td><code>height</code></td>
+<td>Events replayed after genesis. Your number will be small, not 42.</td>
+</tr>
+<tr>
+<td><code>state_root</code></td>
+<td>Merkle root over sorted <code>(address, balance)</code> pairs, domain-tagged <code>"state:"</code> (S-00 §7). Two chains with the same root have the same balances.</td>
+</tr>
+<tr>
+<td><code>released_atoms</code></td>
+<td>Issued supply in atoms. At genesis this is <code>1e14</code> atoms = 1 000 000 CU.</td>
+</tr>
+<tr>
+<td><code>locked_atoms</code></td>
+<td>Unissued supply. <code>released + locked</code> is always <code>1e15</code> atoms (I5).</td>
+</tr>
+<tr>
+<td><code>invariants</code></td>
+<td>One result per invariant I1–I9, with a human <code>detail</code> string.</td>
+</tr>
+<tr>
+<td><code>warnings</code></td>
+<td>Non-fatal findings. <code>demo-cryptography</code> appears here; it blocks any mainnet claim but not <code>valid</code>.</td>
+</tr>
+<tr>
+<td><code>errors</code></td>
+<td>Fatal findings. Non-empty <code>errors</code> means exit code 1, regardless of <code>valid</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check two arithmetic facts against your own file: the two
+<code>*_atoms</code> fields add to <code>1000000000000000</code>, and the account
+balances add up to the transfer you made. If both hold, you have
+understood the schema.</p>
+<h2 id="step-10-try-to-break-it-2-min">Step 10 — Try to break it (2 min)</h2>
+<p>Make a copy, edit one balance by hand, and verify:</p>
+<div class="code-wrap"><pre><code>$ cp chain.json tampered.json
+# edit any balance digit in tampered.json
+$ causal verify --chain tampered.json --json
+$ echo $?
+1
+</code></pre></div>
+<p>The state root no longer matches the recomputed one and <code>verify</code>
+reports an error. This is the property C-9a rests on: the log is
+append-only and hash-linked, so a retroactive edit is detectable
+rather than invisible.</p>
+<h2 id="exit-codes-you-will-meet-today">Exit codes you will meet today</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Typical cause here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Success, all invariants hold</td>
+<td>Normal path</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Artefact invalid</td>
+<td>Tampering, short balance, broken invariant</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Usage error</td>
+<td>Typo in a flag, missing file argument</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Refused by a protocol rule</td>
+<td><code>epoch</code> without enough time attestations</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Capability absent in v1.0</td>
+<td>Asking for something S-13 §4 excludes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Codes 3 and 4 always print the refusing rule id, for example
+<code>refused: S08-time-uncertain</code> (S-13 §2). A refusal never exits 0.</p>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><a href="user-guide.html">USER-GUIDE.md</a> — units, wallets, fees, recovery.</li>
+<li><a href="operator-guide.html">OPERATOR-GUIDE.md</a> — the simulator, quorum,
+  time attestation, independence.</li>
+<li><a href="developer-guide.html">DEVELOPER-GUIDE.md</a> — kernel, events,
+  change packages, tests.</li>
+<li><a href="glossary.html">GLOSSARY.md</a> and <a href="faq.html">FAQ.md</a>.</li>
+<li><a href="../specs/13-cli-reference.html">S-13, the CLI contract</a> is the
+  authority for every flag you typed above; when a guide and a
+  spec disagree, the spec wins (S-00 preamble).</li>
+<li><a href="../specs/00-constants.html">S-00, canonical constants</a> and the
+  <a href="../constitution.html">Constitution</a> explain the numbers and
+  the rules behind them.</li>
+</ul>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/docs/guides/GETTING-STARTED.md">docs/guides/GETTING-STARTED.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="next" href="user-guide.html"><span>Next</span>User guide</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

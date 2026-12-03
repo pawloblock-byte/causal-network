@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-04 — Proof-gated evolution — Causal Network</title>
+<meta name="description" content="S-04 — Proof-gated evolution">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="04-proof-gated-evolution.html" aria-current="page">S-04 — Proof-gated evolution</a></li>
+  <li><a href="05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="06-security.html">S-06 — Security model</a></li>
+  <li><a href="07-economics.html">S-07 — Economics</a></li>
+  <li><a href="08-time.html">S-08 — Causal time</a></li>
+  <li><a href="09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="10-access.html">S-10 — Universal access</a></li>
+  <li><a href="11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="../guides/getting-started.html">Getting started</a></li>
+  <li><a href="../guides/user-guide.html">User guide</a></li>
+  <li><a href="../guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="../guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="../guides/glossary.html">Glossary</a></li>
+  <li><a href="../guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#specification">Specification</a> / <span>S-04 — Proof-gated evolution</span></nav>
+    <article class="docs-article">
+      <h1>S-04 — Proof-gated evolution</h1>
+<h1 id="s-04-proof-gated-evolution-normative">S-04 — Proof-Gated Evolution (Normative)</h1>
+<p>Status: Normative. Implements CONSTITUTION C-6. Reference code:
+<code>reference/causal/proofgate.py</code>.</p>
+<hr />
+<h2 id="1-why-a-gate-instead-of-a-vote">1. Why a gate instead of a vote</h2>
+<p>A vote answers "who wants this?". A gate answers "does this preserve the rules?". Only
+the second question has a checkable answer. A token vote on rules also contradicts C-3,
+which forbids balance-derived authority.</p>
+<p>The gate therefore has no electorate, no committee, no veto holder, and no emergency
+switch. If a change is needed urgently, it still has to be proven; urgency is not a proof.</p>
+<h2 id="2-change-classes">2. Change classes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Condition</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contradiction</td>
+<td>The package claims, or implies, the negation of C-1…C-9</td>
+<td>Deterministic refusal</td>
+</tr>
+<tr>
+<td>Preservation</td>
+<td>A machine-checkable proof that every article still holds</td>
+<td>Admissible</td>
+</tr>
+<tr>
+<td>Undecidable</td>
+<td>No proof either way</td>
+<td>Not admissible to the kernel; may exist outside it</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third class is the honest one. Most interesting changes are undecidable in practice,
+so an undecidable change is not rejected forever — it is kept <em>outside the kernel</em>, where
+it cannot rewrite the constitution. This is what lets the network evolve without letting
+it drift.</p>
+<h2 id="3-package-format">3. Package format</h2>
+<div class="code-wrap"><pre><code class="language-json">{
+  &quot;change_id&quot;: &quot;sha256 over the package minus this field&quot;,
+  &quot;kind&quot;: &quot;implementation | core-rule&quot;,
+  &quot;target_layer&quot;: &quot;L2&quot;,
+  &quot;summary&quot;: &quot;one sentence&quot;,
+  &quot;assumptions&quot;: [&quot;...&quot;],
+  &quot;claims&quot;: {&quot;I1&quot;: {&quot;preserved&quot;: true, &quot;evidence&quot;: &quot;...&quot;}, &quot;...&quot;: {}},
+  &quot;proof&quot;: {
+    &quot;system&quot;: &quot;lean4 | coq | isabelle | tla+ | agda | python-checker&quot;,
+    &quot;artifact_digest&quot;: &quot;sha256&quot;,
+    &quot;verifiers&quot;: [
+      {&quot;name&quot;: &quot;verifier-a&quot;, &quot;version&quot;: &quot;1.2&quot;, &quot;result&quot;: &quot;verified&quot;, &quot;transcript_digest&quot;: &quot;sha256&quot;},
+      {&quot;name&quot;: &quot;verifier-b&quot;, &quot;version&quot;: &quot;0.9&quot;, &quot;result&quot;: &quot;verified&quot;, &quot;transcript_digest&quot;: &quot;sha256&quot;}
+    ]
+  },
+  &quot;compatibility&quot;: {
+    &quot;historical_roots&quot;: [&quot;sha256&quot;, &quot;...&quot;],
+    &quot;replay_root&quot;: &quot;sha256&quot;,
+    &quot;certificate_digest&quot;: &quot;sha256&quot;
+  },
+  &quot;authority&quot;: {&quot;grants_new_authority&quot;: false}
+}
+</code></pre></div>
+<p>A <code>core-rule</code> change must name a machine-checked system. An <code>implementation</code> change may
+use a checker (a test suite with a published transcript), but the same independence
+requirement applies.</p>
+<h2 id="4-decision-procedure">4. Decision procedure</h2>
+<div class="code-wrap"><pre><code>Accept(P) = Verify(Q) ∧ Preserve(H) ∧ Compatible(C)
+</code></pre></div>
+<p>Executable rules, in order, each producing a stable rule id:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Rejects when</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>G1-integrity</code></td>
+<td><code>change_id</code> does not hash to the package body</td>
+</tr>
+<tr>
+<td><code>G2-claims-incomplete</code></td>
+<td>any of I1…I9 is missing or not marked preserved</td>
+</tr>
+<tr>
+<td><code>G2-proof-unverified</code></td>
+<td>fewer than two distinct verifiers, or any reports failure</td>
+</tr>
+<tr>
+<td><code>G4-core-rule-needs-machine-check</code></td>
+<td><code>kind = core-rule</code> and the proof system is informal</td>
+</tr>
+<tr>
+<td><code>G5-new-authority</code></td>
+<td>the package would create authority that did not exist</td>
+</tr>
+<tr>
+<td><code>G3-compatibility-missing</code></td>
+<td>no historical roots, no replay root, or replay root ≠ current state root</td>
+</tr>
+</tbody>
+</table></div>
+<p>The order matters only for reporting. All rules are evaluated; the first failure is
+reported as <code>refused_by</code> and every failure is listed in <code>reasons</code>. A refusal is exit code
+3 and never writes to the chain.</p>
+<h2 id="5-verifier-independence">5. Verifier independence</h2>
+<p>A single verifier becomes a de facto ruler: whoever owns it decides what "proven" means.
+Mitigations, all mandatory:</p>
+<ol>
+<li>At least two independent verifier implementations, from different authors.</li>
+<li>Published verifier specifications and a shared conformance corpus.</li>
+<li>Proof artefacts that are checkable by third-party tools (no proprietary checker as
+   the only path).</li>
+<li>A small, formally reviewed core of verification rules.</li>
+<li>No hosted verification service as a precondition for running the network.</li>
+</ol>
+<p>This does not make verification infallible. A proof is only as strong as the statement it
+proves, so the statement itself — the specification — is audited separately (S-06 §6).</p>
+<h2 id="6-transition-between-rule-sets">6. Transition between rule sets</h2>
+<p>There is a difference between:</p>
+<ul>
+<li>changing <em>the rules that define the network</em> (a new <code>protocol_id</code>; a constitutional act);</li>
+<li>changing <em>how those rules are executed</em> (same <code>protocol_id</code>; an implementation change).</li>
+</ul>
+<p>The first needs a full C-10 amendment. The second needs the gate plus a compatibility
+certificate, and it must reproduce every historical state root. The reference test
+<code>test_replay_reproduces_all_historical_roots</code> is the smallest embodiment of that rule.</p>
+<h2 id="7-limits">7. Limits</h2>
+<ul>
+<li>The gate can prove preservation relative to a formal statement of the articles. If the
+  statement is wrong, the gate proves the wrong thing, faithfully.</li>
+<li>Cost: proofs are expensive and rare. A protocol that requires proofs for everything
+  changes slowly. That is the intended trade, and it should be stated in the pitch.</li>
+<li>No gate can prevent a majority of operators from <em>forking</em>. It can only guarantee that
+  the fork is visible, named as a fork, and unable to inherit the identity digest.</li>
+</ul>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/specs/04-proof-gated-evolution.md">specs/04-proof-gated-evolution.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="03-consensus.html"><span>Previous</span>S-03 — Causal consensus</a>
+<a class="next" href="05-cstp.html"><span>Next</span>S-05 — Substrate transition (CSTP)</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

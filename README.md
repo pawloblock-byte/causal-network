@@ -4,6 +4,8 @@
 Version 1.0.0 — specification + deterministic reference implementation.
 
 > Status: research artefact. Not deployed. Not audited. Not an investment.
+>
+> Documentation site: https://pawloblock-byte.github.io/causal-network/
 > See [SECURITY.md](SECURITY.md) before running anything.
 
 ---
@@ -22,6 +24,12 @@ The claim is deliberately narrow:
 
 It does **not** claim that the network cannot be destroyed. Nothing can prove that, and the
 documents say so where it matters.
+
+## Read it
+
+- Website: <https://pawloblock-byte.github.io/causal-network/>
+- Library (26 documents): <https://pawloblock-byte.github.io/causal-network/docs/>
+- Whitepaper: [whitepaper/CAUSAL-NETWORK-WHITEPAPER-v1.0.md](whitepaper/CAUSAL-NETWORK-WHITEPAPER-v1.0.md)
 
 ## Quick start
 
@@ -76,7 +84,8 @@ whitepaper/            the v1.0 paper
 specs/                 S-00 … S-13, normative
 reference/causal/      Python kernel, proof gate, CSTP, benchmarks, CLI
 reference/tests/       conformance suite
-site/                  static site (no external requests)
+site/                  static site (no external requests), generated docs library
+tools/build_site.py    site generator; CI fails if site/ is stale
 docs/guides/           getting started, user, operator, developer, glossary, FAQ
 formal/tla/            TLA+ model of quorum safety (not machine-checked here)
 ```

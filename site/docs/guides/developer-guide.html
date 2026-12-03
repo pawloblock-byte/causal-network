@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developer guide — Causal Network</title>
+<meta name="description" content="Developer guide">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="../specs/00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="../specs/01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="../specs/02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="../specs/03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="../specs/04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="../specs/05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="../specs/06-security.html">S-06 — Security model</a></li>
+  <li><a href="../specs/07-economics.html">S-07 — Economics</a></li>
+  <li><a href="../specs/08-time.html">S-08 — Causal time</a></li>
+  <li><a href="../specs/09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="../specs/10-access.html">S-10 — Universal access</a></li>
+  <li><a href="../specs/11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="../specs/12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="../specs/13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="getting-started.html">Getting started</a></li>
+  <li><a href="user-guide.html">User guide</a></li>
+  <li><a href="operator-guide.html">Operator guide</a></li>
+  <li><a href="developer-guide.html" aria-current="page">Developer guide</a></li>
+  <li><a href="glossary.html">Glossary</a></li>
+  <li><a href="faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#guides">Guides</a> / <span>Developer guide</span></nav>
+    <article class="docs-article">
+      <h1>Developer guide</h1>
+<h1 id="developer-guide">Developer Guide</h1>
+<p>This guide is for people changing the reference implementation
+without changing what the network is. Read <code>CONSTITUTION.md</code>
+first; it is short, and every rule below traces back to an article
+in it.</p>
+<h2 id="1-ground-rules">1. Ground rules</h2>
+<ul>
+<li>The Constitution is normative in the same sense as code. Each
+  article maps to a predicate, an executable test and a spec
+  section (C-0, appendix). A change that cannot be mapped that
+  way does not enter the kernel.</li>
+<li><code>specs/00-CONSTANTS.md</code> wins every disagreement (S-00
+  preamble). If your patch needs a different constant, you are
+  proposing a constitutional change, not a fix.</li>
+<li>The CLI is a contract, not a convenience layer (S-13). You may
+  add commands. You may not change the meaning of an existing one,
+  and you may not change its exit code.</li>
+<li>v1.0 has no transport, no database, no RPC and no mainnet
+  (S-13 §4). Do not grow those in a patch and call it a detail.</li>
+</ul>
+<h2 id="2-repository-layout">2. Repository layout</h2>
+<p>The tree is deliberately small. What the contract requires, and
+what this checkout currently contains:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+<th>In this checkout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CONSTITUTION.md</code></td>
+<td>Articles C-0…C-10, normative</td>
+<td>Present</td>
+</tr>
+<tr>
+<td><code>specs/</code></td>
+<td>Numbered specifications, S-00…S-13</td>
+<td>All present</td>
+</tr>
+<tr>
+<td><code>reference/causal/</code></td>
+<td>Kernel, gate, CSTP, benchmarks, CLI</td>
+<td>Present</td>
+</tr>
+<tr>
+<td><code>reference/tests/</code></td>
+<td>Conformance suite (34 tests)</td>
+<td>Present</td>
+</tr>
+<tr>
+<td><code>formal/tla/</code></td>
+<td>TLA+ model of quorum safety</td>
+<td>Present, not machine-checked</td>
+</tr>
+<tr>
+<td><code>whitepaper/</code></td>
+<td>The v1.0 paper</td>
+<td>Present</td>
+</tr>
+<tr>
+<td><code>docs/guides/</code></td>
+<td>This guide set</td>
+<td>Present</td>
+</tr>
+<tr>
+<td><code>SECURITY.md</code></td>
+<td>Referenced by the stderr banner</td>
+<td>Present</td>
+</tr>
+<tr>
+<td><code>site/</code></td>
+<td>Static project site</td>
+<td>Present, no external requests</td>
+</tr>
+</tbody>
+</table></div>
+<p>Module names inside <code>reference/</code> are <strong>not</strong> fixed by the
+contract. Only three things are: the package installs with
+<code>pip install -e reference/</code>, it runs as <code>python3 -m causal</code>, and
+the command surface is exactly S-13 §1. Keep that mapping true
+even if you reorganise files.</p>
+<h2 id="3-the-kernel-is-a-pure-function">3. The kernel is a pure function</h2>
+<p>The kernel is <code>apply(state, event)</code>. It is specified as a total
+function <code>apply : S × E → State ∪ {⊥}</code>, where <code>⊥</code> means the event
+is rejected and the state does not move (C-2).</p>
+<p>Non-negotiable properties, each with an enforcing test:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Rule</th>
+<th>Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>No I/O</td>
+<td>Kernel imports no networking, time, filesystem or randomness module</td>
+<td><code>test_kernel_is_pure</code></td>
+</tr>
+<tr>
+<td>Deterministic</td>
+<td>Same event log twice yields byte-identical <code>state_root</code></td>
+<td><code>test_deterministic_replay</code></td>
+</tr>
+<tr>
+<td>No clock</td>
+<td>Wall-clock delay cannot change any balance</td>
+<td><code>test_no_decay</code> (monotonicity)</td>
+</tr>
+<tr>
+<td>Total</td>
+<td>Every event in the domain either produces a state or <code>⊥</code></td>
+<td>Replay conformance</td>
+</tr>
+</tbody>
+</table></div>
+<p>Practical consequences when you write an event handler:</p>
+<ol>
+<li>Take everything you need from the event and the state. If it
+   needs a timestamp, the timestamp is an event field signed by
+   its producer, not <code>time.time()</code>.</li>
+<li>Iterate over sorted keys. Hash ordering that varies between
+   processes will fail determinism tests intermittently, which is
+   the worst kind of failure.</li>
+<li>Put metering in the handler, not in a decorator that reads the
+   clock. Gas is an integer count of abstract steps (S-00 §1).</li>
+<li>Return a refusal with a rule id, not an exception. The CLI
+   layer turns rule ids into exit codes (S-13 §2).</li>
+</ol>
+<h2 id="4-adding-an-event-type">4. Adding an event type</h2>
+<p>Do these in order. Skipping one is how a protocol grows a second,
+incompatible definition of "valid".</p>
+<ol>
+<li><strong>Write the rule first.</strong> State the transition in prose, map it
+   to the article it must not break, and name the test you will
+   add. If this paragraph is hard to write, stop.</li>
+<li><strong>Add the variant to the action enum.</strong> Check that it does not
+   smuggle in a vote, proposal, burn, freeze or decay variant
+   (C-3, C-4). <code>test_no_governance_opcode</code> and
+   <code>test_no_burn_opcode</code> exist to catch exactly this.</li>
+<li><strong>Add the event arm to <code>apply</code>.</strong> Pure, total, sorted, no I/O.</li>
+<li><strong>Extend the identifier.</strong> <code>event_id</code> is
+   <code>sha256("event:" || parent_ids || payload_digest)</code> (S-00 §7).
+   New payload fields must enter the digest; an unsigned field is
+   a field an attacker chooses.</li>
+<li><strong>Extend the state.</strong> New state fields must not create
+   balance-dependent authority (C-3) and must keep
+   <code>released + locked = 10^15</code> (C-5, I5).</li>
+<li><strong>Add the invariant.</strong> One test asserting the property the
+   event promises, plus one asserting it refuses when it cannot
+   deliver. Both must name the rule id.</li>
+<li><strong>Prove replay.</strong> Add the event to a fixture and assert that
+   every historical <code>state_root</code> still reproduces (C-9a).</li>
+<li><strong>Decide the layer.</strong> If the behaviour is normative — it
+   changes what a valid chain is — it needs a change package
+   (§5). If it is an implementation detail, <code>kind</code> is
+   <code>implementation</code> and the gate is still applied.</li>
+<li><strong>Document it.</strong> A spec section, a CLI line if the contract
+   changed, and a paragraph in the guides. Undocumented behaviour
+   becomes folklore within one release.</li>
+</ol>
+<h2 id="5-writing-a-change-package">5. Writing a change package</h2>
+<p>The gate is mechanical (C-6, S-04). A package is admissible iff:</p>
+<div class="code-wrap"><pre><code>Accept(P) = Verify(Q) ∧ Preserve(H) ∧ Compatible(C)
+</code></pre></div>
+<p>Fields, as fixed by S-13 §3.8:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>change_id</code></td>
+<td><code>sha256("change:" || canonical(package))</code>, S-00 §7</td>
+</tr>
+<tr>
+<td><code>target_layer</code></td>
+<td>Which layer the change touches: kernel, CLI, or docs</td>
+</tr>
+<tr>
+<td><code>assumptions</code></td>
+<td>What must be true for the proof to mean anything</td>
+</tr>
+<tr>
+<td><code>claims</code></td>
+<td>Which invariants the change preserves, and how, one entry per claim</td>
+</tr>
+<tr>
+<td><code>proof</code></td>
+<td>Artefact digest plus an independent verifier result</td>
+</tr>
+<tr>
+<td><code>compatibility</code></td>
+<td>Certificate replaying historical state roots</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>implementation</code> or <code>core-rule</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A minimal package:</p>
+<div class="code-wrap"><pre><code class="language-json">{
+  &quot;change_id&quot;: &quot;sha256:...&quot;,
+  &quot;target_layer&quot;: &quot;kernel&quot;,
+  &quot;assumptions&quot;: [&quot;total event order&quot;],
+  &quot;claims&quot;: [{&quot;article&quot;: &quot;C-4&quot;,
+              &quot;how&quot;: &quot;no opcode touches balances&quot;}],
+  &quot;proof&quot;: {&quot;artefact&quot;: &quot;sha256:...&quot;,
+            &quot;verifier&quot;: &quot;impl-b&quot;, &quot;result&quot;: &quot;ok&quot;},
+  &quot;compatibility&quot;: {&quot;certificate&quot;: &quot;sha256:...&quot;},
+  &quot;kind&quot;: &quot;core-rule&quot;
+}
+</code></pre></div>
+<p>Exactly which keys live inside <code>proof</code> and <code>compatibility</code> is not
+fixed by S-13 §3.8; what is fixed is that both must be present
+and verifiable by someone who does not trust you.</p>
+<p>Three outcomes, from C-6:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Class</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Contradicts an article</td>
+<td>Deterministic refusal, <code>refused_by</code> names the rule</td>
+</tr>
+<tr>
+<td>Proves preservation of every article</td>
+<td>Admissible under the declared transition rules</td>
+</tr>
+<tr>
+<td>Cannot be proven safe</td>
+<td>May not enter the kernel; out-of-kernel only</td>
+</tr>
+</tbody>
+</table></div>
+<p>Check it:</p>
+<div class="code-wrap"><pre><code>$ causal change --package pkg.json --json
+{&quot;accepted&quot;: false,
+ &quot;change_id&quot;: &quot;sha256:...&quot;,
+ &quot;refused_by&quot;: &quot;G2-compatibility-missing&quot;,
+ &quot;reasons&quot;: [&quot;no certificate replaying historical state roots&quot;]}
+</code></pre></div>
+<p>Exit code 3 means a rule refused you (S-13 §2). Fix the package,
+not the gate. Note what the gate does not do: it ignores your
+balance, your validator count and your reputation
+(<code>test_gate_ignores_balance_and_operator_count</code>), and it cannot
+save you from a bad specification or a broken verifier — which is
+why S-04 requires independent verifier implementations and a
+specification audit.</p>
+<h2 id="6-running-the-tests">6. Running the tests</h2>
+<p>The suite is the executable form of the Constitution. Run it
+before every commit:</p>
+<div class="code-wrap"><pre><code>$ python3 -m pytest -q
+</code></pre></div>
+<p>The tests you must never delete, because each one is an article
+with a name (C-0 appendix):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Article</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_kernel_is_pure</code></td>
+<td>C-2</td>
+</tr>
+<tr>
+<td><code>test_deterministic_replay</code></td>
+<td>C-2</td>
+</tr>
+<tr>
+<td><code>test_digest_stable_across_rebuild</code></td>
+<td>C-1</td>
+</tr>
+<tr>
+<td><code>test_no_balance_weighted_authority</code></td>
+<td>C-3</td>
+</tr>
+<tr>
+<td><code>test_no_governance_opcode</code></td>
+<td>C-3</td>
+</tr>
+<tr>
+<td><code>test_no_burn_opcode</code></td>
+<td>C-4</td>
+</tr>
+<tr>
+<td><code>test_fee_is_redistribution</code></td>
+<td>C-4</td>
+</tr>
+<tr>
+<td><code>test_no_decay</code></td>
+<td>C-4</td>
+</tr>
+<tr>
+<td><code>test_supply_conserved_under_all_actions</code></td>
+<td>C-5</td>
+</tr>
+<tr>
+<td><code>test_issuance_requires_time_attestation</code></td>
+<td>C-5</td>
+</tr>
+<tr>
+<td><code>test_proof_gate_rejects_undecidable</code></td>
+<td>C-6</td>
+</tr>
+<tr>
+<td><code>test_gate_ignores_balance_and_operator_count</code></td>
+<td>C-6</td>
+</tr>
+<tr>
+<td><code>test_independence_detects_collusion</code></td>
+<td>C-7</td>
+</tr>
+<tr>
+<td><code>test_verification_is_offline</code></td>
+<td>C-8</td>
+</tr>
+<tr>
+<td><code>test_replay_reproduces_all_historical_roots</code></td>
+<td>C-9</td>
+</tr>
+<tr>
+<td><code>test_migration_cannot_drop_rights</code></td>
+<td>C-9</td>
+</tr>
+<tr>
+<td><code>test_no_retroactive_edit</code></td>
+<td>C-9</td>
+</tr>
+</tbody>
+</table></div>
+<p>CI also verifies a published fixture chain on every run (C-8). A
+test that disappears from this table is a deleted article, and a
+deleted article requires C-10.</p>
+<h2 id="7-running-the-benchmarks">7. Running the benchmarks</h2>
+<div class="code-wrap"><pre><code>$ causal bench --out reports/ --json
+</code></pre></div>
+<p>One JSON report and one Markdown report per test, plus
+<code>index.json</code> (S-13 §3.11). Each report carries the attack model,
+assumptions, measured results, evidence artefacts, limits,
+discovered failure points and proposed fixes. Write failure
+points down as you find them; a benchmark edit that removes one
+is a regression, not a cleanup.</p>
+<h2 id="8-code-style">8. Code style</h2>
+<ul>
+<li><strong>Integers only for value.</strong> No floats anywhere near a balance
+  or a fee (S-00 §1). Atoms are integers; CU is a display
+  division with an explicit, tested rounding rule.</li>
+<li><strong>Deterministic everything.</strong> Sorted iteration, no unordered
+  set differences in hashed output, no locale-dependent
+  formatting.</li>
+<li><strong>Hash behind the interface.</strong> All hashing goes through the
+  <code>HashFunction</code> interface so SHA-256 can be replaced without
+  touching call sites (I6). Always use domain tags: <code>"state:"</code>,
+  <code>"event:"</code>, <code>"change:"</code>, <code>"cert:"</code> (S-00 §7).</li>
+<li><strong>Errors as rule ids.</strong> <code>G2-compatibility-missing</code>,
+  <code>S08-time-uncertain</code> and friends are the vocabulary of refusal.
+  Never map a rule refusal onto exit 0 (S-13 §2).</li>
+<li><strong>Exit codes belong to the CLI layer.</strong> The kernel knows
+  nothing about process exit status.</li>
+<li><strong>Standard library only</strong> in <code>reference/</code>. S-13 §3.3 chose the
+  demonstrator specifically so the repository runs without
+  third-party pins; if you truly need a dependency, justify it in
+  the change package.</li>
+<li><strong>Narrow output.</strong> Human-readable output should stay inside 80
+  columns; readers run this on phones.</li>
+<li><strong>No silent additions.</strong> A new flag, a new JSON field or a new
+  warning is a contract change. Add it to S-13 first.</li>
+</ul>
+<h2 id="9-the-line-you-must-not-cross">9. The line you must not cross</h2>
+<p>Anything that cannot be proven inside the kernel stays outside
+it. C-6's third class is explicit: a change that cannot be shown
+safe may not enter the kernel, and may exist only as an
+out-of-kernel extension.</p>
+<p>That gives you a real and useful place to build. An extension may
+read verified state, produce new events through the public
+surface, and make promises of its own — but it may not:</p>
+<ul>
+<li>add a state transition the kernel did not authorise;</li>
+<li>claim that an article is preserved because the extension says
+  so;</li>
+<li>relabel unprovable behaviour as an implementation detail of the
+  kernel.</li>
+</ul>
+<p>If you find yourself arguing that a rule is "obviously safe", you
+have found the boundary. Write the proof or stay outside.</p>
+<h2 id="10-before-you-open-a-pull-request">10. Before you open a pull request</h2>
+<ol>
+<li><code>python3 -m pytest -q</code> passes, including the fixture replay.</li>
+<li><code>causal verify</code> on your fixture returns <code>valid: true</code> and no
+   new warnings.</li>
+<li>New behaviour is in a spec section, the CLI contract, and the
+   guides.</li>
+<li>A change package exists if the change is normative, with
+   <code>claims</code> covering every article it touches and a <code>compatibility</code>
+   certificate.</li>
+<li>The diff contains no unrelated edits, no formatting churn, and
+   no file outside the layer you declared in <code>target_layer</code>.</li>
+</ol>
+<p>C-10 lists the full release procedure: publish the diff, publish
+the package, run the conformance suite locally and publish the
+transcript, then publish <code>protocol_id</code> and the migration
+certificate. Only then may a network call itself v1.x.</p>
+<p>Sibling documents: <a href="getting-started.html">GETTING-STARTED.md</a>,
+<a href="user-guide.html">USER-GUIDE.md</a>, <a href="operator-guide.html">OPERATOR-GUIDE.md</a>,
+<a href="glossary.html">GLOSSARY.md</a>, <a href="faq.html">FAQ.md</a>. Normative:
+<a href="../constitution.html">the Constitution</a>,
+<a href="../specs/00-constants.html">S-00</a>,
+<a href="../specs/13-cli-reference.html">S-13</a>.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/docs/guides/DEVELOPER-GUIDE.md">docs/guides/DEVELOPER-GUIDE.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="operator-guide.html"><span>Previous</span>Operator guide</a>
+<a class="next" href="glossary.html"><span>Next</span>Glossary</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

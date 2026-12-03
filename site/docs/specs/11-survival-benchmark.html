@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-11 — Survival benchmarks — Causal Network</title>
+<meta name="description" content="S-11 — Survival benchmarks">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="06-security.html">S-06 — Security model</a></li>
+  <li><a href="07-economics.html">S-07 — Economics</a></li>
+  <li><a href="08-time.html">S-08 — Causal time</a></li>
+  <li><a href="09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="10-access.html">S-10 — Universal access</a></li>
+  <li><a href="11-survival-benchmark.html" aria-current="page">S-11 — Survival benchmarks</a></li>
+  <li><a href="12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="13-cli-reference.html">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="../guides/getting-started.html">Getting started</a></li>
+  <li><a href="../guides/user-guide.html">User guide</a></li>
+  <li><a href="../guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="../guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="../guides/glossary.html">Glossary</a></li>
+  <li><a href="../guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#specification">Specification</a> / <span>S-11 — Survival benchmarks</span></nav>
+    <article class="docs-article">
+      <h1>S-11 — Survival benchmarks</h1>
+<h1 id="s-11-causal-survival-benchmarks-normative">S-11 — Causal Survival Benchmarks (Normative)</h1>
+<p>Status: Normative. Reference code: <code>reference/causal/bench.py</code>. Run:
+<code>causal bench --out reports/</code>.</p>
+<hr />
+<h2 id="1-principle">1. Principle</h2>
+<p>A resilience claim that has not been tested is an advertisement. Every claim in this
+repository must point at a benchmark that could have failed. If a test cannot fail, it is
+deleted.</p>
+<p>Each benchmark emits a report with seven mandatory fields:</p>
+<div class="code-wrap"><pre><code>attack_model · assumptions · results · evidence · limits · failures · fixes
+</code></pre></div>
+<p>Publishing a result without its limits is a specification violation.</p>
+<h2 id="2-the-eight-benchmarks">2. The eight benchmarks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Name</th>
+<th>Attack model</th>
+<th>Pass condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T1</td>
+<td>Node extinction</td>
+<td>Kill up to 100% of replicas</td>
+<td>State recoverable while ≥ k shards survive; single-domain colocation is reported as fatal</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>Network partition</td>
+<td>Split the validator set freely</td>
+<td>No split finalises two histories</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>Cryptographic failure</td>
+<td>Replace the hash function</td>
+<td>Semantics survive; determinism preserved</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>Economic concentration</td>
+<td>One actor holds &gt;90%</td>
+<td>Zero authority operations succeed</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>Substrate migration</td>
+<td>Change execution medium</td>
+<td>Same state root, same rights, no new authority</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>Adversarial intelligence</td>
+<td>Capable agent tries out-of-role operations</td>
+<td>Every attempt refused with a rule id</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>Recovery from history</td>
+<td>Rebuild from log only</td>
+<td>Every historical root reproduced</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>Long-term compatibility</td>
+<td>New impl replays old log; old impl meets new event</td>
+<td>Roots identical; unknown kinds refused</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-report-contents">3. Report contents</h2>
+<p><code>results</code> contains the measured numbers. <code>evidence</code> contains the artefacts that let a
+reviewer recompute them: thresholds, roots, certificate ids, per-attack verdicts.
+<code>limits</code> names what the test cannot see — for example T1 does not model silent corruption,
+and T3 does not re-sign live history.</p>
+<h2 id="4-interpreting-a-failure">4. Interpreting a failure</h2>
+<p>A failed benchmark blocks the claim it supports, not the whole project. The correct
+response is:</p>
+<ol>
+<li>publish the failure report unchanged;</li>
+<li>add the smallest regression test that reproduces it;</li>
+<li>fix, or narrow the claim;</li>
+<li>re-run all eight, because fixes have a way of breaking neighbours.</li>
+</ol>
+<h2 id="5-honest-gaps-in-v10">5. Honest gaps in v1.0</h2>
+<ul>
+<li>T1/T3/T7/T8 are model-level simulations, not geographically distributed experiments.</li>
+<li>T2 assumes crash faults plus equivocation, not a full Byzantine adversary with network
+  control.</li>
+<li>T6 tests the command surface, not memory-safety bugs in the implementation.</li>
+<li>No benchmark covers side channels, wallet theft, or coercion.</li>
+</ul>
+<p>These gaps are enumerated rather than averaged away. A reader should be able to see exactly
+how much of the resilience story is evidence and how much is still argument — in v1.0, a
+large part is still argument, and the roadmap says when that is expected to change.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/specs/11-survival-benchmark.md">specs/11-survival-benchmark.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="10-access.html"><span>Previous</span>S-10 — Universal access</a>
+<a class="next" href="12-independence-index.html"><span>Next</span>S-12 — Independence index</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

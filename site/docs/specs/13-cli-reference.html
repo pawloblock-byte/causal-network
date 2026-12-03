@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S-13 — CLI contract — Causal Network</title>
+<meta name="description" content="S-13 — CLI contract">
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="stylesheet" href="../../assets/docs.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='10' fill='%230b0f14'/%3E%3Cg fill='%237fe0d2'%3E%3Ccircle cx='8' cy='15' r='1.7'/%3E%3Ccircle cx='12' cy='8' r='2'/%3E%3Ccircle cx='16' cy='15' r='1.5'/%3E%3C/g%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../../index.html">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.6">
+          <path d="M5 18 L10 7 M10 7 L15 12 M15 12 L20 6 M15 12 L18 19 M5 18 L15 12"></path>
+        </g>
+        <g fill="currentColor">
+          <circle cx="5" cy="18" r="1.8"></circle>
+          <circle cx="10" cy="7" r="1.8"></circle>
+          <circle cx="15" cy="12" r="2.1"></circle>
+          <circle cx="20" cy="6" r="1.6"></circle>
+          <circle cx="18" cy="19" r="1.6"></circle>
+        </g>
+      </svg>
+      <span>Causal Network</span>
+      <span class="version">v1.0.0</span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+<li><a href="../../index.html">Overview</a></li>
+<li><a href="../../architecture.html">Architecture</a></li>
+<li><a href="../../economics.html">Economics</a></li>
+<li><a href="../../roadmap.html">Roadmap</a></li>
+<li><a href="../../participate.html">Participate</a></li>
+<li><a href="../../faq.html">FAQ</a></li>
+<li><a href="../../docs/index.html" aria-current="page">Library</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap docs-layout">
+  <aside class="docs-sidebar">
+    <form class="docs-search" action="../../docs/search.html" method="get" role="search"><label class="visually-hidden" for="q">Search the library</label><input id="q" name="q" type="search" placeholder="Search the library" autocomplete="off"><button type="submit">Search</button></form>
+<p class="docs-group">Library</p><ul class="docs-list">
+  <li><a href="../constitution.html">Constitution</a></li>
+  <li><a href="../whitepaper.html">Whitepaper v1.0</a></li>
+</ul>
+<p class="docs-group">Specification</p><ul class="docs-list">
+  <li><a href="00-constants.html">S-00 — Canonical constants</a></li>
+  <li><a href="01-kernel.html">S-01 — The causal kernel</a></li>
+  <li><a href="02-identity.html">S-02 — Causal identity</a></li>
+  <li><a href="03-consensus.html">S-03 — Causal consensus</a></li>
+  <li><a href="04-proof-gated-evolution.html">S-04 — Proof-gated evolution</a></li>
+  <li><a href="05-cstp.html">S-05 — Substrate transition (CSTP)</a></li>
+  <li><a href="06-security.html">S-06 — Security model</a></li>
+  <li><a href="07-economics.html">S-07 — Economics</a></li>
+  <li><a href="08-time.html">S-08 — Causal time</a></li>
+  <li><a href="09-rights.html">S-09 — Rights and privacy</a></li>
+  <li><a href="10-access.html">S-10 — Universal access</a></li>
+  <li><a href="11-survival-benchmark.html">S-11 — Survival benchmarks</a></li>
+  <li><a href="12-independence-index.html">S-12 — Independence index</a></li>
+  <li><a href="13-cli-reference.html" aria-current="page">S-13 — CLI contract</a></li>
+</ul>
+<p class="docs-group">Guides</p><ul class="docs-list">
+  <li><a href="../guides/getting-started.html">Getting started</a></li>
+  <li><a href="../guides/user-guide.html">User guide</a></li>
+  <li><a href="../guides/operator-guide.html">Operator guide</a></li>
+  <li><a href="../guides/developer-guide.html">Developer guide</a></li>
+  <li><a href="../guides/glossary.html">Glossary</a></li>
+  <li><a href="../guides/faq.html">Questions and answers</a></li>
+</ul>
+<p class="docs-group">Project</p><ul class="docs-list">
+  <li><a href="../changelog.html">Changelog</a></li>
+  <li><a href="../code-of-conduct.html">Code of conduct</a></li>
+  <li><a href="../contributing.html">Contributing</a></li>
+  <li><a href="../security.html">Security policy</a></li>
+</ul>
+  </aside>
+  <main id="main" class="docs-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Overview</a> / <a href="../../docs/index.html">Library</a> / <a href="../../docs/index.html#specification">Specification</a> / <span>S-13 — CLI contract</span></nav>
+    <article class="docs-article">
+      <h1>S-13 — CLI contract</h1>
+<h1 id="s-13-command-line-interface-contract-normative">S-13 — Command-Line Interface Contract (Normative)</h1>
+<p>Status: <strong>Normative</strong> for the v1.0 reference implementation. A conforming implementation MUST
+provide every command in §1 with the same semantics, the same exit codes, and a JSON mode where
+shown. It MAY add commands, and it MUST NOT silently change the meaning of an existing one.</p>
+<p>The reference binary is <code>python3 -m causal</code> after <code>pip install -e reference/</code>.</p>
+<hr />
+<h2 id="1-command-surface">1. Command surface</h2>
+<div class="code-wrap"><pre><code>causal digest                       Print protocol_id and genesis_id.
+causal init          --out FILE [--fund ADDR=CU]   Create a genesis chain file.
+causal keygen        --out FILE      Create a demonstration keypair + address.
+causal transfer      --chain FILE --from KEY --to ADDR --amount CU [--gas N]
+causal epoch         --chain FILE --attested-unix TS --attestations K --validators M
+causal state         --chain FILE [--json]
+causal verify        --chain FILE [--json]
+causal change        --package FILE [--json]
+causal migrate       --chain FILE --to NAME [--out CERT]
+causal independence  --config FILE [--json]
+causal bench         --out DIR [--json]
+</code></pre></div>
+<p>Global flag <code>--json</code> switches human-readable output to a stable machine-readable object. Global flag
+<code>--quiet</code> suppresses progress messages, never errors.</p>
+<h2 id="2-exit-codes">2. Exit codes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Success; all checked invariants hold</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The artefact is invalid (bad hash, replayed transition, invariant violation)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Usage error (missing flag, malformed JSON, unknown command)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Refused by a protocol rule (change rejected by the proof gate, epoch not admissible)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Capability absent in this implementation (must never be used for a silent fallback)</td>
+</tr>
+</tbody>
+</table></div>
+<p>A command that exits 3 or 4 MUST print the rule id that refused it, for example
+<code>refused: G2-compatibility-missing</code>. Never exit 0 after a refusal.</p>
+<h2 id="3-command-semantics">3. Command semantics</h2>
+<h3 id="31-digest">3.1 <code>digest</code></h3>
+<p>Prints:</p>
+<div class="code-wrap"><pre><code>protocol_id  sha256:...
+genesis_id   sha256:...
+</code></pre></div>
+<p>Both values are derived from S-00 §7 over the files in the repository. Any edit to a normative file
+changes <code>protocol_id</code>; that is intentional, so that a fork cannot masquerade as the same protocol.</p>
+<h3 id="32-init-out-file">3.2 <code>init --out FILE</code></h3>
+<p>Creates <code>FILE</code> containing the genesis state: the frozen seven-entry issuance schedule, the four
+genesis buckets of S-00 §2.2, <code>released = 1 000 000 CU</code>, <code>locked = 9 000 000 CU</code>, an empty event
+log (genesis is implicit, it is not an event), and the protocol identifiers.</p>
+<p><code>init</code> is deterministic: the same arguments always produce a byte-identical genesis state — no
+timestamps, no randomness. <code>--fund ADDR=CU</code> (repeatable) is an explicitly experimental convenience
+for local chains: it debits the <code>contributors</code> bucket and credits <code>ADDR</code> inside the genesis state,
+so that a user can exercise transfers without any privileged post-genesis command. The total funded
+amount may not exceed the contributors bucket (200 000 CU). A production chain MUST be created
+without <code>--fund</code>; the funded form exists to make the tutorial runnable, and it changes the genesis
+bytes, not the rules.</p>
+<h3 id="33-keygen-out-file">3.3 <code>keygen --out FILE</code></h3>
+<p>Writes a demonstration keypair. The reference implementation ships a <strong>clearly labelled insecure</strong>
+HMAC-based demonstrator so that the repository runs with the standard library only. Production
+deployments MUST bind a post-quantum adapter (ML-DSA-65 or later, see S-06). Any artefact produced
+by the demonstrator carries <code>"alg": "hmac-sha256-demo"</code> and <code>verify</code> reports it as
+<code>demo-cryptography</code> in its warnings, never as production-grade.</p>
+<h3 id="34-transfer-chain-file-from-key-to-addr-amount-cu-gas-n">3.4 <code>transfer --chain FILE --from KEY --to ADDR --amount CU [--gas N]</code></h3>
+<p>Appends one transfer event: debits <code>amount + fee</code>, credits <code>amount</code>, routes <code>fee</code> to the resource
+providers pro rata to <code>gas</code>. Refuses (exit 1) if the balance is insufficient or if the resulting
+state would break any invariant. Fee is never destroyed: <code>sum(balances) + escrow</code> is constant.</p>
+<h3 id="35-epoch-chain-file-attested-unix-ts-attestations-k-validators-m">3.5 <code>epoch --chain FILE --attested-unix TS --attestations K --validators M</code></h3>
+<p>Attempts to advance the release epoch. Admissible only if <code>K &gt; 2M/3</code> (quorum), the attested
+timestamp is within <code>MAX_DRIFT</code> of the median of the supplied attestations, and the schedule's next
+cap is reached. If time attestations are insufficient, the command exits 3 with
+<code>refused: S08-time-uncertain</code> and <strong>no</strong> issuance occurs. Issuance is all-or-nothing per epoch.</p>
+<h3 id="36-state-chain-file">3.6 <code>state --chain FILE</code></h3>
+<p>Human-readable: height, released, locked, account table, escrow, current epoch, next release time.</p>
+<h3 id="37-verify-chain-file">3.7 <code>verify --chain FILE</code></h3>
+<p>Replays every event from genesis through the kernel, recomputes <code>state_root</code>, and evaluates the nine
+invariants. Output object:</p>
+<div class="code-wrap"><pre><code class="language-json">{
+  &quot;valid&quot;: true,
+  &quot;protocol_id&quot;: &quot;sha256:...&quot;,
+  &quot;genesis_id&quot;: &quot;sha256:...&quot;,
+  &quot;height&quot;: 42,
+  &quot;state_root&quot;: &quot;sha256:...&quot;,
+  &quot;released_atoms&quot;: 100000000000000,
+  &quot;locked_atoms&quot;: 900000000000000,
+  &quot;invariants&quot;: [{&quot;id&quot;: &quot;I5&quot;, &quot;ok&quot;: true, &quot;detail&quot;: &quot;released+locked == MAX_SUPPLY&quot;}],
+  &quot;warnings&quot;: [],
+  &quot;errors&quot;: []
+}
+</code></pre></div>
+<p><code>valid</code> is true only if every invariant is <code>ok</code> and there are no errors. Warnings (for example
+<code>demo-cryptography</code>) do not make a chain invalid, but they do block a mainnet claim.</p>
+<h3 id="38-change-package-file">3.8 <code>change --package FILE</code></h3>
+<p>Evaluates a change package against the proof gate (S-04). A package declares: <code>change_id</code>,
+<code>target_layer</code>, <code>assumptions</code>, <code>claims</code> (which of I1–I9 it preserves and how), <code>proof</code> (artefact
+digest plus verifier result), <code>compatibility</code> (certificate over the historical state roots), and
+<code>kind</code> (<code>implementation | core-rule</code>). Output:</p>
+<div class="code-wrap"><pre><code class="language-json">{&quot;accepted&quot;: false, &quot;change_id&quot;: &quot;sha256:...&quot;, &quot;refused_by&quot;: &quot;G2-compatibility-missing&quot;,
+ &quot;reasons&quot;: [&quot;no certificate replaying historical state roots&quot;]}
+</code></pre></div>
+<p>Acceptance is mechanical. There is no vote, no quorum of holders, and no operator discretion.</p>
+<h3 id="39-migrate-chain-file-to-name-out-cert">3.9 <code>migrate --chain FILE --to NAME [--out CERT]</code></h3>
+<p>Simulates Causal Substrate Transition (S-05) from the current substrate to <code>NAME</code>: re-derives the
+state under the target substrate model, compares <code>state_root</code>, re-checks all nine invariants, and
+issues a Causal Continuity Certificate if and only if the roots match and no new authority appears
+in the target. Exit 3 on mismatch. The source substrate is never invalidated by this command.</p>
+<h3 id="310-independence-config-file">3.10 <code>independence --config FILE</code></h3>
+<p>Computes the Causal Independence Index <code>D(N)</code> from a network description:</p>
+<div class="code-wrap"><pre><code class="language-json">{&quot;operators&quot;: [
+  {&quot;id&quot;: &quot;op-1&quot;, &quot;domain&quot;: &quot;eu-west&quot;, &quot;energy&quot;: &quot;grid-a&quot;, &quot;software&quot;: &quot;impl-a&quot;, &quot;storage&quot;: &quot;ssd&quot;},
+  {&quot;id&quot;: &quot;op-2&quot;, &quot;domain&quot;: &quot;us-east&quot;, &quot;energy&quot;: &quot;grid-b&quot;, &quot;software&quot;: &quot;impl-b&quot;, &quot;storage&quot;: &quot;hdd&quot;}
+]}
+</code></pre></div>
+<p>Output: <code>D</code> in <code>[0,1]</code>, the five sub-indices <code>R, S, C, G, I</code>, the weights used, and the raw
+Herfindahl inputs, so that a reviewer can recompute the number by hand. Printing <code>D</code> without inputs
+is a specification violation.</p>
+<h3 id="311-bench-out-dir">3.11 <code>bench --out DIR</code></h3>
+<p>Runs the eight Causal Survival Benchmarks (S-11) against a generated network of configurable size
+and writes one JSON report and one Markdown report per test, plus <code>index.json</code>. Reports contain the
+attack model, assumptions, measured results, evidence artefacts, limits, discovered failure points,
+and proposed fixes. <code>--json</code> prints the index object.</p>
+<h2 id="4-non-goals-of-v10">4. Non-goals of v1.0</h2>
+<p>The following are specified but deliberately <strong>not</strong> implemented in v1.0, and the CLI must not
+pretend otherwise:</p>
+<ul>
+<li>Peer-to-peer transport, gossip, and devp2p-style networking.</li>
+<li>A production consensus network (v1.0 ships a deterministic simulator with quorum certificates).</li>
+<li>Persistent on-disk database and pruning.</li>
+<li>A production signature scheme (only the labelled demonstrator is present).</li>
+<li>RPC/HTTP APIs and a wallet GUI.</li>
+<li>Mainnet deployment of any kind.</li>
+</ul>
+<p><code>causal</code> therefore prints, on every run, a single line to stderr:
+<code>reference build: not for production; see SECURITY.md</code>.</p>
+    </article>
+    <p class="docs-source">Source: <a href="https://github.com/pawloblock-byte/causal-network/blob/main/specs/13-cli-reference.md">specs/13-cli-reference.md</a> ·
+      <a href="https://github.com/pawloblock-byte/causal-network">repository</a></p>
+    <nav class="prev-next" aria-label="Section navigation">
+<a class="prev" href="12-independence-index.html"><span>Previous</span>S-12 — Independence index</a>
+</nav>
+  </main>
+</div>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Causal Network v1.0.0. A reference implementation and a normative specification. Not deployed,
+      not audited, not an investment. No price claim is made.</p>
+    <p>The normative text is the repository: <a href="../../docs/constitution.html">CONSTITUTION.md</a>,
+      <a href="../../docs/specs/00-constants.html">specs/00-CONSTANTS.md</a>. Where this site and the
+      repository disagree, the repository wins.</p>
+    <ul class="footer-links">
+        <li><a href="../../index.html">Overview</a></li>
+        <li><a href="../../architecture.html">Architecture</a></li>
+        <li><a href="../../economics.html">Economics</a></li>
+        <li><a href="../../roadmap.html">Roadmap</a></li>
+        <li><a href="../../participate.html">Participate</a></li>
+        <li><a href="../../faq.html">FAQ</a></li>
+        <li><a href="../../docs/index.html">Library</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Only needed to rebuild the static site (tools/build_site.py).
+# The published site itself has no runtime dependency.
+markdown==3.11.4
