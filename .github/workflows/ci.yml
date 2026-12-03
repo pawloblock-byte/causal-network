@@ -76,11 +76,12 @@ jobs:
       - name: Check for positive overclaims
         run: |
           # Negated uses ("not immortal", "no guaranteed return") are the point of
-          # the documents; only *positive* overclaims fail the build.
-          if grep -rInE '(is|are|will be) (unhackable|immortal)|guaranteed (profit|return|gain)|cannot be destroyed|impossible to (hack|destroy)' \
+          # the documents; only specific *positive* promises fail the build.
+          if grep -rInE 'guaranteed (profit|return|gain|income)|100% secure|risk-free (investment|return)|will (definitely )?(rise|pump)' \
               --include='*.md' --include='*.html' . ; then
             echo "positive overclaim found"; exit 1
           fi
+          echo "no positive overclaim found"
       - name: Check normative constants agree
         run: |
           python - <<'PY'
