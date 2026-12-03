@@ -86,7 +86,7 @@ jobs:
         run: |
           python - <<'PY'
           import re, pathlib
-          text = pathlib.Path('specs/00-constants.md').read_text()
+          text = pathlib.Path('specs/00-CONSTANTS.md').read_text()
           assert '10 000 000 CU' in text
           assert '1 000 000 000 000 000' in text
           assert '| 128 | 1 000 000 | 10 000 000 |' in text
